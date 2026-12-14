@@ -1,0 +1,117 @@
+{
+  "provided_to_workspace_date": "2026-12-17",
+  "source_version": "Not specified in supplied files",
+  "license_review": "Provider reuse and redistribution terms have not been independently verified.",
+  "sources": [
+    {
+      "source_id": "noaa_isd_alexandria",
+      "source_type": "observed_station_data",
+      "provider": "NOAA NCEI Integrated Surface Database",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+      "station_id": "62318099999",
+      "coverage": [
+        "2001-01-01/2001-12-31",
+        "2015-01-01/2024-12-23"
+      ],
+      "files": [
+        {
+          "file_name": "62318099999.csv",
+          "size_bytes": 3422428,
+          "sha256": "05a71e251712d7614275ffc6dbcb71f832cf03623d1b8da3163b3699cd6a3e70"
+        },
+        {
+          "file_name": "csv.zip",
+          "size_bytes": 2335350,
+          "sha256": "06c9f70ba7264fe00b7a546d72c8878f23ffaa152256cb6356a9851f3966122d"
+        }
+      ]
+    },
+    {
+      "source_id": "era5_atmosphere_and_waves",
+      "source_type": "gridded_reanalysis",
+      "provider": "Copernicus Climate Change Service",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "coverage": [
+        "2015-01-01/2025-12-31"
+      ],
+      "wave_fields_available": false,
+      "files": [
+        {
+          "file_name": "ERA5.zip",
+          "size_bytes": 3071411,
+          "sha256": "1df0eebaa05db2ff1e7d623e635086b18744d3e6e43df54d30dbe7506fd15e65"
+        }
+      ]
+    },
+    {
+      "source_id": "waverys_alexandria",
+      "source_type": "gridded_reanalysis",
+      "provider": "Copernicus Marine Service",
+      "url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/services",
+      "coverage": [
+        "2015-01-01/2024-12-23"
+      ],
+      "cadence": "3-hourly",
+      "selected_grid_point": [
+        31.200000762939453,
+        29.99999237060547
+      ]
+    },
+    {
+      "source_id": "antwerp_ais",
+      "source_type": "observed_traffic_trajectories",
+      "status": "processed",
+      "summary": {
+        "source_id": "antwerp_ais_trajectories",
+        "provider": "Mendeley Data Antwerp AIS",
+        "station_or_region": "Antwerp, Belgium",
+        "coverage": [
+          "2023-12-31",
+          "2024-01-24"
+        ],
+        "coordinate_reference": "EPSG:32631",
+        "training": {
+          "rows": 884044,
+          "trips": 4939,
+          "vessels": 2254,
+          "subtrajectories": 34124
+        },
+        "sparse_test": {
+          "rows": 15189,
+          "trips": 549,
+          "vessels": 478,
+          "subtrajectories": 2624
+        },
+        "complete_test": {
+          "rows": 72951,
+          "trips": 549,
+          "vessels": 478,
+          "subtrajectories": 2624
+        },
+        "overlap": {
+          "training_sparse_vessels": 355,
+          "training_complete_vessels": 355,
+          "sparse_complete_trips": 549,
+          "sparse_complete_subtrajectories": 2624
+        },
+        "files": [
+          {
+            "file_name": "training_trajectories.csv",
+            "size_bytes": 200836088,
+            "sha256": "b40f6bb29c29c9fb98683e29989714e408eef5f2fdecccf7d7badde739eb8b65"
+          },
+          {
+            "file_name": "test_trajectories_sparse.csv",
+            "size_bytes": 3154559,
+            "sha256": "7ecceace6ec0c2adc54aa51fe0737d86f888ec29663e01f7d93756fb422ed46c"
+          },
+          {
+            "file_name": "test_trajectories_complete.csv",
+            "size_bytes": 14363369,
+            "sha256": "ca36782ebcbd3e53ef5b30ccb2a008306b7c393006983ddd110e173d39586450"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "1": {
+    "horizon_hours": 1,
+    "rows": {
+      "train": 44900,
+      "validation": 11229,
+      "test": 10651,
+      "test_low_visibility_events": 18
+    },
+    "visibility": {
+      "persistence": {
+        "MAE": 177.49892028917472,
+        "RMSE": 800.9599481620536
+      },
+      "station_only": {
+        "MAE": 319.25143363859286,
+        "RMSE": 760.9923018879823
+      },
+      "station_plus_era5": {
+        "MAE": 336.4591914074744,
+        "RMSE": 763.0394917284146
+      }
+    },
+    "low_visibility": {
+      "persistence": {
+        "F1": 0.7222222222222222,
+        "precision": 0.7222222222222222,
+        "recall": 0.7222222222222222
+      },
+      "station_only": {
+        "F1": 0.07243460764587525,
+        "precision": 0.037578288100208766,
+        "recall": 1.0,
+        "Brier": 0.05235523799498727
+      },
+      "station_plus_era5": {
+        "F1": 0.07272727272727272,
+        "precision": 0.03773584905660377,
+        "recall": 1.0,
+        "Brier": 0.04817997610409956
+      }
+    }
+  },
+  "3": {
+    "horizon_hours": 3,
+    "rows": {
+      "train": 42413,
+      "validation": 11005,
+      "test": 9575,
+      "test_low_visibility_events": 17
+    },
+    "visibility": {
+      "persistence": {
+        "MAE": 308.27201044386425,
+        "RMSE": 1168.1525578258568
+      },
+      "station_only": {
+        "MAE": 460.0729258669507,
+        "RMSE": 1011.2065405224479
+      },
+      "station_plus_era5": {
+        "MAE": 498.0522010510898,
+        "RMSE": 1013.4131248490321
+      }
+    },
+    "low_visibility": {
+      "persistence": {
+        "F1": 0.3125,
+        "precision": 0.3333333333333333,
+        "recall": 0.29411764705882354
+      },
+      "station_only": {
+        "F1": 0.03322259136212625,
+        "precision": 0.016930022573363433,
+        "recall": 0.8823529411764706,
+        "Brier": 0.10472975611056945
+      },
+      "station_plus_era5": {
+        "F1": 0.028716216216216218,
+        "precision": 0.01456726649528706,
+        "recall": 1.0,
+        "Brier": 0.10446758133642978
+      }
+    }
+  },
+  "6": {
+    "horizon_hours": 6,
+    "rows": {
+      "train": 39351,
+      "validation": 10697,
+      "test": 8131,
+      "test_low_visibility_events": 15
+    },
+    "visibility": {
+      "persistence": {
+        "MAE": 455.87111056450624,
+        "RMSE": 1509.5929043524395
+      },
+      "station_only": {
+        "MAE": 566.703315264806,
+        "RMSE": 1184.4203850418173
+      },
+      "station_plus_era5": {
+        "MAE": 622.9858041898023,
+        "RMSE": 1187.6126049424438
+      }
+    },
+    "low_visibility": {
+      "persistence": {
+        "F1": 0.07692307692307693,
+        "precision": 0.09090909090909091,
+        "recall": 0.06666666666666667
+      },
+      "station_only": {
+        "F1": 0.011565468814539447,
+        "precision": 0.005818786367414797,
+        "recall": 0.9333333333333333,
+        "Brier": 0.18802074069137448
+      },
+      "station_plus_era5": {
+        "F1": 0.012472160356347439,
+        "precision": 0.006278026905829596,
+        "recall": 0.9333333333333333,
+        "Brier": 0.18115728576841886
+      }
+    }
+  }
+}
