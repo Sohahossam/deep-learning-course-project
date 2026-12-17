@@ -1,0 +1,51 @@
+{
+  "source_id": "antwerp_ais_trajectories",
+  "provider": "Mendeley Data Antwerp AIS",
+  "station_or_region": "Antwerp, Belgium",
+  "coverage": [
+    "2023-12-31",
+    "2024-01-24"
+  ],
+  "coordinate_reference": "EPSG:32631",
+  "training": {
+    "rows": 884044,
+    "trips": 4939,
+    "vessels": 2254,
+    "subtrajectories": 34124
+  },
+  "sparse_test": {
+    "rows": 15189,
+    "trips": 549,
+    "vessels": 478,
+    "subtrajectories": 2624
+  },
+  "complete_test": {
+    "rows": 72951,
+    "trips": 549,
+    "vessels": 478,
+    "subtrajectories": 2624
+  },
+  "overlap": {
+    "training_sparse_vessels": 355,
+    "training_complete_vessels": 355,
+    "sparse_complete_trips": 549,
+    "sparse_complete_subtrajectories": 2624
+  },
+  "files": [
+    {
+      "file_name": "training_trajectories.csv",
+      "size_bytes": 200836088,
+      "sha256": "b40f6bb29c29c9fb98683e29989714e408eef5f2fdecccf7d7badde739eb8b65"
+    },
+    {
+      "file_name": "test_trajectories_sparse.csv",
+      "size_bytes": 3154559,
+      "sha256": "7ecceace6ec0c2adc54aa51fe0737d86f888ec29663e01f7d93756fb422ed46c"
+    },
+    {
+      "file_name": "test_trajectories_complete.csv",
+      "size_bytes": 14363369,
+      "sha256": "ca36782ebcbd3e53ef5b30ccb2a008306b7c393006983ddd110e173d39586450"
+    }
+  ]
+}

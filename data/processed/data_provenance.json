@@ -1,0 +1,21 @@
+{
+  "isd_sources": [
+    "62318099999.csv",
+    "csv.zip"
+  ],
+  "era5_source": "ERA5.zip",
+  "waverys_source": "cmems_mod_glo_wav_my_0.2deg_PT3H-i_1797499880856.nc",
+  "antwerp_ais_status": "processed",
+  "observed_or_simulated": "observed",
+  "station_id": "62318099999",
+  "station_name": "ALEXANDRIA INTERNATIONAL, EG",
+  "split_method": "chronological 70/15/15",
+  "low_visibility_threshold_m": 1000,
+  "low_visibility_label_note": "Visibility below threshold only; not a meteorological fog event label because present-weather codes are not verified.",
+  "ERA5_wave_available": false,
+  "ERA5_wave_missing_fraction": {
+    "mwd": true,
+    "mwp": true,
+    "swh": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "rows": 76072,
+  "date_range": {
+    "start": "2001-01-01T00:00:00+00:00",
+    "end": "2024-12-23T12:00:00+00:00"
+  },
+  "unique_timestamps": 76072,
+  "duplicate_timestamps": 0,
+  "visibility_missing_fraction": 0.0860500578399411,
+  "visibility_quantiles_m": {
+    "0": 0.0,
+    "0.25": 9900.0,
+    "0.5": 9999.0,
+    "0.75": 9999.5,
+    "0.95": 10000.0,
+    "1": 56327.0
+  },
+  "low_visibility_threshold_m": 1000,
+  "low_visibility_observation_count": 292,
+  "consecutive_hour_gaps": 72937,
+  "non_hourly_gaps": 3134,
+  "hourly_continuity_fraction": 0.9588016458308686,
+  "split_counts": {
+    "train": 53250,
+    "validation": 11411,
+    "test": 11411
+  },
+  "split_low_visibility_counts": {
+    "test": 22,
+    "train": 239,
+    "validation": 31
+  },
+  "missing_fraction": {
+    "visibility_m": 0.0860500578399411,
+    "isd_wind_direction_deg": 0.03336312966663161,
+    "isd_wind_speed_mps": 0.0037070144074035126,
+    "isd_temperature_c": 0.007519192344095068,
+    "isd_dew_point_c": 0.008110737196340308,
+    "isd_pressure_hpa": 0.6847197391944474,
+    "isd_dew_point_depression_c": 0.00830791881375539,
+    "observation_count": 0.0,
+    "temperature_c": 0.1171653170680408,
+    "dew_point_c": 0.1171653170680408,
+    "dew_point_depression_c": 0.1171653170680408,
+    "pressure_hpa": 0.1171653170680408,
+    "cloud_fraction": 0.1171653170680408,
+    "era5_wind_speed_mps": 0.1171653170680408,
+    "era5_wind_direction_deg": 0.1171653170680408,
+    "wave_hs_m": 0.6993900515301293,
+    "wave_mean_period_s": 0.6993900515301293,
+    "wind_wave_direction_deg": 0.6993900515301293,
+    "wind_wave_direction_sin": 0.6993900515301293,
+    "wind_wave_direction_cos": 0.6993900515301293,
+    "split": 0.0,
+    "visibility_1h_m": 0.1220685666210958,
+    "low_visibility_1h": 0.1220685666210958,
+    "visibility_3h_m": 0.1718503522978231,
+    "low_visibility_3h": 0.1718503522978231,
+    "visibility_6h_m": 0.23511936060574193,
+    "low_visibility_6h": 0.23511936060574193,
+    "low_visibility_current": 0.0860500578399411
+  }
+}
