@@ -6,3 +6,8 @@ data/processed/**/*.parquet
 __pycache__/
 *.py[cod]
 .venv/
+models/
+*.pt
+data/sequence-inputs/
+person3_maritime_engineering/
+data/simulated/

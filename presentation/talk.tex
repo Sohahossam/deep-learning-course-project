@@ -1,0 +1,153 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{booktabs,graphicx}
+\definecolor{ink}{HTML}{173247}
+\definecolor{ocean}{HTML}{236B79}
+\definecolor{mist}{HTML}{EAF3F5}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=ocean}
+\setbeamercolor{frametitle}{fg=ink,bg=mist}
+\setbeamercolor{block title}{fg=white,bg=ocean}
+\setbeamercolor{block body}{fg=ink,bg=mist}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\title{Maritime Guardian AI}
+\subtitle{Does recent station history improve coastal visibility forecasts?}
+\author{Samira Saed, Aya, Mariam Nady, Wessam Nafea, Soha Hossam}
+\date{Deep Learning Course Project}
+
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}{Can history improve an hourly visibility forecast?}
+\begin{block}{Research question}
+Does past station weather improve a deep model's visibility predictions at 1, 3, and 6 hours?
+\end{block}
+\begin{itemize}
+\item Forecast target: observed horizontal visibility in metres.
+\item Case study: Alexandria International, NOAA station 62318099999.
+\item Scope: evaluate the forecasting module independently.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{One station and three chronological partitions}
+\small
+\begin{tabular}{lrr}
+\toprule Split & Observation timestamps & Time order \\
+\midrule Training & 47,190 & Earliest \\
+Validation & 10,112 & Middle \\
+Test & 10,113 & Latest \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+
+\begin{itemize}
+\item Raw file years: 2015--2024. Scored held-out origins end in August 2023.
+\item A target must be observed at exactly the stated horizon in the same partition.
+\item Test rows available at 1, 3, and 6 hours: 9,375; 8,324; 6,916.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Five models, one shared test cohort per horizon}
+\small
+\begin{tabular}{ll}
+\toprule Method & Information at forecast time \\
+\midrule Persistence & Current visibility \\
+Ridge & Station readings and fixed lags \\
+Boosted trees & Station readings and fixed lags \\
+MLP, current only & Current station readings \\
+MLP, with history & Station readings and fixed lags \\
+\bottomrule
+\end{tabular}
+\vspace{.7em}
+
+All models score the same eligible origin/target pairs at a given horizon.
+\end{frame}
+
+\begin{frame}{The ablation changes only the MLP inputs}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\begin{block}{Current only}
+Six station features at forecast issuance.
+\end{block}
+\column{.49\textwidth}
+\begin{block}{With history}
+Same six features, plus exact lags at 1, 2, 3, 6, and 12 hours.
+\end{block}
+\end{columns}
+\vspace{.8em}
+\begin{itemize}
+\item Same hidden layers ($64,32,16$), Adam optimizer and three seeds.
+\item Preprocessing learns from training rows. Validation selects checkpoints.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Persistence leads on MAE; trees lead on RMSE}
+\small
+\begin{tabular}{lrrr}
+\toprule Method & 1 h & 3 h & 6 h \\
+\midrule Persistence & \textbf{192} & \textbf{331} & \textbf{492} \\
+Ridge + lags & 306 & 499 & 618 \\
+Boosted trees + lags & 237 & 382 & 510 \\
+MLP current only & $253\pm10$ & $400\pm14$ & $536\pm19$ \\
+MLP + lags & $280\pm4$ & $399\pm7$ & $522\pm8$ \\
+\bottomrule
+\end{tabular}
+\vspace{.8em}
+
+Mean absolute error in metres, lower is better. MLP values show mean and sample SD across seeds.
+\end{frame}
+
+\begin{frame}{Lower visibility changes the ranking}
+\centering
+\includegraphics[width=.98\linewidth,height=.65\textheight,keepaspectratio]{../results/noaa_study/visibility_mae.pdf}
+
+\small At 6 h, 126 test targets fell below 5 km. Only 15 fell below 1 km.
+\end{frame}
+
+\begin{frame}{Forecast error does not validate navigation safety}
+\begin{itemize}
+\item The station measures visibility on land. It does not describe a vessel's exact location or sea state.
+\item Tanker dynamics, grounding and maneuverability are separate engineering components.
+\item This experiment does not establish safe speeds, routes, or collision outcomes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What would make this useful for route planning?}
+\begin{itemize}
+\item Check a forecast against other ports and against whole seasons held out in advance.
+\item Calibrate uncertainty, then measure what happens at a decision threshold.
+\item Compare a defined route planner with and without the predictor in a separate simulation.
+\end{itemize}
+\begin{block}{Current evidence}
+The comparison in this paper measures visibility error only.
+\end{block}
+\end{frame}
+
+\begin{frame}{The results can be reproduced from the code package}
+\begin{itemize}
+\item Public NOAA yearly inputs, source checksums, split timestamps, and fixed seeds.
+\item Three commands produce the benchmark, regenerate the chart, and generate the LaTeX table.
+\item Eight tests pass. A fresh download reproduced the reported metrics.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Keep persistence as a baseline}
+\begin{block}{Conclusion}
+Persistence led overall MAE; boosted trees led RMSE. History helped the MLP on lower-visibility cases without yielding the best overall forecast.
+\end{block}
+\vspace{.6em}
+Next experiment: test the same protocol on another station with predictors available at forecast issuance.
+\end{frame}
+
+\begin{frame}[plain]
+\centering
+\vfill
+{\Huge Questions?}\par
+\vspace{.7em}
+{\large Model comparisons, split design, and maritime scope}
+\vfill
+\end{frame}
+\end{document}

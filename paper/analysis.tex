@@ -1,0 +1,6 @@
+Table~\ref{tab:results} shows that persistence wins overall MAE at every horizon, while boosted trees win RMSE throughout. At 6 hours, persistence had an MAE of 492 m, against 522 m for the lagged MLP and 510 m for boosted trees. RMSE penalizes larger errors more heavily, so these rankings need not agree. Figure~\ref{fig:mae} shows the shift in ranking in the lower-visibility subset.
+
+\subsection{History ablation (RQ2)}
+Adding station history reduced MLP subset MAE at all horizons. At 6 hours it fell from 6299 m to 5615 m across 126 eligible cases, while boosted trees achieved 5571 m. At 1 hour the same MLP ablation worsened overall MAE.
+\subsection{Error analysis (RQ3)}
+We observed a metric trade-off: persistence had the lowest overall MAE, yet at 6 hours the lowest MAE on below-5-km cases came from boosted trees. Only 126 such cases were eligible at 6 hours, including 15 below 1 km. The disparity motivates cohort-specific reporting, but this study did not adjudicate which weather mechanisms caused individual failures. We do not infer that fog was detected or that the forecast would be safe to act on.
