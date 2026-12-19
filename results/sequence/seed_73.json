@@ -1,0 +1,325 @@
+{
+  "method": {
+    "architectures": [
+      "LSTM",
+      "GRU"
+    ],
+    "seed": 73,
+    "epochs": 8,
+    "batch_size": 1024,
+    "tasks": "both",
+    "torch_version": "2.5.1+cpu",
+    "sequence_length_visibility_hours": 24,
+    "sequence_length_waves_steps": 12,
+    "visibility_horizons_hours": [
+      1,
+      3,
+      6
+    ],
+    "wave_horizons_hours": [
+      3,
+      6
+    ],
+    "split_policy": "Chronological train/validation/test. Samples cannot cross split boundaries or missing time steps. Imputation/scaling fit on train only.",
+    "visibility_label": "Visibility below 1000 m; proxy label, not confirmed fog."
+  },
+  "visibility": {
+    "1": {
+      "samples": {
+        "train": 23605,
+        "validation": 9506,
+        "test": 5314
+      },
+      "train_low_visibility_events": 96,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.10550758242607117,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_1h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 198.16163162527258,
+              "RMSE_m": 847.8411616764552,
+              "samples": 5313
+            },
+            "MAE_m": 707.9031982421875,
+            "RMSE_m": 1191.0867936468778
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.38,
+            "persistence_F1": 0.7272727272727273,
+            "F1": 0.48484848484848486,
+            "precision": 0.36363636363636365,
+            "recall": 0.7272727272727273,
+            "average_precision": 0.5155073923366607,
+            "Brier": 0.009869256988167763,
+            "test_events": 11,
+            "test_samples": 5313
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.03508162871003151,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_1h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 198.16163162527258,
+              "RMSE_m": 847.8411616764552,
+              "samples": 5313
+            },
+            "MAE_m": 428.8177490234375,
+            "RMSE_m": 936.8211875806396
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.86,
+            "persistence_F1": 0.7272727272727273,
+            "F1": 0.5454545454545454,
+            "precision": 0.5454545454545454,
+            "recall": 0.5454545454545454,
+            "average_precision": 0.594285977180714,
+            "Brier": 0.00790537241846323,
+            "test_events": 11,
+            "test_samples": 5313
+          }
+        }
+      }
+    },
+    "3": {
+      "samples": {
+        "train": 22828,
+        "validation": 9345,
+        "test": 5147
+      },
+      "train_low_visibility_events": 89,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.1548038274049759,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_3h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 372.6464121716204,
+              "RMSE_m": 1292.5182070063556,
+              "samples": 5144
+            },
+            "MAE_m": 846.5325317382812,
+            "RMSE_m": 1394.977687993611
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.23317544162273407,
+            "persistence_F1": 0.38095238095238093,
+            "F1": 0.26666666666666666,
+            "precision": 0.2,
+            "recall": 0.4,
+            "average_precision": 0.19527053616939696,
+            "Brier": 0.016014033928513527,
+            "test_events": 10,
+            "test_samples": 5144
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.09272931516170502,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_3h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 372.6464121716204,
+              "RMSE_m": 1292.5182070063556,
+              "samples": 5144
+            },
+            "MAE_m": 705.6930541992188,
+            "RMSE_m": 1303.6127684247342
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.61,
+            "persistence_F1": 0.38095238095238093,
+            "F1": 0.34782608695652173,
+            "precision": 0.3076923076923077,
+            "recall": 0.4,
+            "average_precision": 0.24004236966743553,
+            "Brier": 0.01169281080365181,
+            "test_events": 10,
+            "test_samples": 5144
+          }
+        }
+      }
+    },
+    "6": {
+      "samples": {
+        "train": 21783,
+        "validation": 9118,
+        "test": 4909
+      },
+      "train_low_visibility_events": 80,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.16612744331359863,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_6h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 526.4920145006787,
+              "RMSE_m": 1634.202671109972,
+              "samples": 4904
+            },
+            "MAE_m": 856.7881469726562,
+            "RMSE_m": 1413.6289735995085
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.15545770525932312,
+            "persistence_F1": 0.10526315789473684,
+            "F1": 0.05555555555555555,
+            "precision": 0.03571428571428571,
+            "recall": 0.125,
+            "average_precision": 0.04037009121638031,
+            "Brier": 0.018184971064329147,
+            "test_events": 8,
+            "test_samples": 4904
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.1488000452518463,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_6h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 526.4920145006787,
+              "RMSE_m": 1634.202671109972,
+              "samples": 4904
+            },
+            "MAE_m": 931.7393798828125,
+            "RMSE_m": 1421.0762206862798
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.25756821036338806,
+            "persistence_F1": 0.10526315789473684,
+            "F1": 0.08955223880597014,
+            "precision": 0.05084745762711865,
+            "recall": 0.375,
+            "average_precision": 0.0469496514401981,
+            "Brier": 0.025046342983841896,
+            "test_events": 8,
+            "test_samples": 4904
+          }
+        }
+      }
+    }
+  },
+  "waves": {
+    "samples": {
+      "train": 20394,
+      "validation": 4360,
+      "test": 4360
+    },
+    "input_steps": 12,
+    "input_history_hours": 36,
+    "forecast_horizons_hours": [
+      3,
+      6
+    ],
+    "models": {
+      "lstm": {
+        "training": {
+          "best_validation_loss": 0.06700944900512695,
+          "best_epoch": 8
+        },
+        "horizons": {
+          "3h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.04898165166378021,
+              "mean_wave_period_MAE_s": 0.20304358005523682,
+              "wind_wave_direction_circular_MAE_deg": 15.524983406066895
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.07752221822738647,
+              "RMSE_m": 0.10458699497649443
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.27740970253944397,
+              "RMSE_s": 0.39044351176394637
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 17.798843383789062
+            }
+          },
+          "6h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.08720871806144714,
+              "mean_wave_period_MAE_s": 0.3450137674808502,
+              "wind_wave_direction_circular_MAE_deg": 25.721397399902344
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.09814196825027466,
+              "RMSE_m": 0.13894163006183732
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.3590589463710785,
+              "RMSE_s": 0.4949877116334904
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 25.695404052734375
+            }
+          }
+        },
+        "checkpoint": "waves_lstm.pt"
+      },
+      "gru": {
+        "training": {
+          "best_validation_loss": 0.05911887064576149,
+          "best_epoch": 8
+        },
+        "horizons": {
+          "3h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.04898165166378021,
+              "mean_wave_period_MAE_s": 0.20304358005523682,
+              "wind_wave_direction_circular_MAE_deg": 15.524983406066895
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.06233251094818115,
+              "RMSE_m": 0.08760124090763857
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.23948386311531067,
+              "RMSE_s": 0.343115242192225
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 15.91387939453125
+            }
+          },
+          "6h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.08720871806144714,
+              "mean_wave_period_MAE_s": 0.3450137674808502,
+              "wind_wave_direction_circular_MAE_deg": 25.721397399902344
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.08836513012647629,
+              "RMSE_m": 0.12873050239989683
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.3397616147994995,
+              "RMSE_s": 0.47001585111875427
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 25.06222915649414
+            }
+          }
+        },
+        "checkpoint": "waves_gru.pt"
+      }
+    }
+  }
+}

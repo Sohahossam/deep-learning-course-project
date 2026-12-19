@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Sequence visibility results, with mean and sample SD for three seeds. F1 is for observed distances below 1,000 m, not confirmed fog.}
+\label{tab:sequence-visibility}
+\begin{tabular}{llrrr}
+\toprule
+Horizon & Method & MAE (m) & RMSE (m) & Low-vis. F1 \\
+\midrule
+1 h & Persistence & 198 & 848 & 0.73 \\
+ & LSTM & $659\pm65$ & $1142\pm42$ & $0.54\pm0.05$ \\
+ & GRU & $435\pm28$ & $911\pm47$ & $0.57\pm0.02$ \\
+\addlinespace
+3 h & Persistence & 373 & 1293 & 0.38 \\
+ & LSTM & $834\pm11$ & $1393\pm6$ & $0.29\pm0.04$ \\
+ & GRU & $725\pm26$ & $1300\pm71$ & $0.35\pm0.03$ \\
+\addlinespace
+6 h & Persistence & 526 & 1634 & 0.11 \\
+ & LSTM & $824\pm46$ & $1386\pm31$ & $0.06\pm0.03$ \\
+ & GRU & $861\pm62$ & $1401\pm18$ & $0.12\pm0.04$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Sequence wave MAE for height and period, with circular MAE for direction. Mean and sample SD for three seeds.}
+\label{tab:sequence-waves}
+\begin{tabular}{llrrr}
+\toprule
+Horizon & Method & Hs (m) & Tm02 (s) & Circle (deg.) \\
+\midrule
+3 h & Persistence & 0.049 & 0.203 & 15.5 \\
+ & LSTM & $0.069\pm0.009$ & $0.253\pm0.022$ & $17.7\pm0.6$ \\
+ & GRU & $0.065\pm0.004$ & $0.237\pm0.018$ & $16.2\pm0.6$ \\
+\addlinespace
+6 h & Persistence & 0.087 & 0.345 & 25.7 \\
+ & LSTM & $0.095\pm0.003$ & $0.348\pm0.010$ & $25.9\pm0.3$ \\
+ & GRU & $0.094\pm0.008$ & $0.339\pm0.010$ & $25.2\pm0.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}

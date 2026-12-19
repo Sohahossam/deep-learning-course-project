@@ -1,0 +1,44 @@
+{
+  "executed_original_cells_one_based": [
+    10,
+    11,
+    12,
+    39,
+    40,
+    41,
+    42
+  ],
+  "inputs": {
+    "training_trajectories.csv": {
+      "sha256": "b40f6bb29c29c9fb98683e29989714e408eef5f2fdecccf7d7badde739eb8b65",
+      "size_bytes": 200836088
+    },
+    "waverys_hourly.csv": {
+      "sha256": "2f97724e5201ddd21985e133355a7e66ed0260d69fff05e4236a121660395d9a",
+      "size_bytes": 1903830
+    }
+  },
+  "ais_cleaning": {
+    "total_records": 884044,
+    "unavailable_speed_records": 6657,
+    "suspicious_speed_records": 3,
+    "remaining_missing_speed": 6660,
+    "records_deleted": 0
+  },
+  "illustrative_vessel": {
+    "name": "KVLCC2",
+    "length": 320.0,
+    "beam": 58.0,
+    "draft": 20.8,
+    "block_coefficient": 0.8098,
+    "water_density": 1025.0,
+    "gravity": 9.81,
+    "displacement_volume_m3": 312621.6704,
+    "displacement_mass_kg": 320437212.16,
+    "buoyancy_force_N": 3143489051.2896004
+  },
+  "simulated_rows": 1200,
+  "wave_derived_rows": 29153,
+  "wind_join": "Saved outputs only; independent rerun requires antwerp_wind_era5.csv.",
+  "hydrodynamic_or_navigation_validation": false
+}

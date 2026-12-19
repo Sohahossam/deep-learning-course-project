@@ -1,0 +1,9 @@
+-r requirements-visibility-study.txt
+seaborn
+requests
+beautifulsoup4
+pillow
+ipython
+xarray
+netCDF4
+pydap

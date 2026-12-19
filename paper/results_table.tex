@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Horizon & Method & MAE & RMSE & MAE below 5 km \\
+\midrule
+1 h & Persistence & 192 & 836 & 1237 \\
+ & Ridge + lags & 306 & 788 & 2052 \\
+ & Boosted trees + lags & 237 & 741 & 1752 \\
+ & MLP current only & $253\pm10$ & $753\pm9$ & $1933\pm123$ \\
+ & MLP + lags & $280\pm4$ & $753\pm9$ & $1693\pm195$ \\
+\addlinespace
+3 h & Persistence & 331 & 1210 & 3463 \\
+ & Ridge + lags & 499 & 1047 & 4760 \\
+ & Boosted trees + lags & 382 & 1009 & 4350 \\
+ & MLP current only & $400\pm14$ & $1018\pm4$ & $4674\pm84$ \\
+ & MLP + lags & $399\pm7$ & $1024\pm6$ & $4376\pm344$ \\
+\addlinespace
+6 h & Persistence & 492 & 1565 & 5760 \\
+ & Ridge + lags & 618 & 1222 & 6274 \\
+ & Boosted trees + lags & 510 & 1185 & 5571 \\
+ & MLP current only & $536\pm19$ & $1219\pm4$ & $6299\pm29$ \\
+ & MLP + lags & $522\pm8$ & $1205\pm12$ & $5615\pm62$ \\
+\bottomrule
+\end{tabular}
+\caption{Held-out errors in metres. Lower is better. MLP entries show mean and sample standard deviation across three seeds; other methods are deterministic.}
+\label{tab:results}
+\end{table}

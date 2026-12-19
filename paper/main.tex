@@ -1,0 +1,174 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1.05in,textwidth=5.5in]{geometry}
+\usepackage{booktabs,graphicx,amsmath,placeins,hyperref}
+\hypersetup{hidelinks}
+\newif\ifanonymous
+\ifdefined\AnonymousBuild\anonymoustrue\else\anonymousfalse\fi
+\ifanonymous
+  \title{Deep Learning for Coastal Visibility and Wave Forecasting}
+  \author{Anonymous authors}
+  \hypersetup{pdfauthor={},pdftitle={Coastal Visibility Forecasts}}
+\else
+  \title{Deep Learning for Coastal Visibility and Wave Forecasting\\\large Maritime Guardian AI: Forecast Evidence and Navigation Prototype}
+  \author{Samira Saed \and Aya \and Mariam Nady \and Wessam Nafea \and Soha Hossam}
+  \hypersetup{pdfauthor={Samira Saed; Aya; Mariam Nady; Wessam Nafea; Soha Hossam}}
+\fi
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Maritime operations benefit from reliable short-horizon visibility information. We compare persistence, lagged Ridge regression, gradient-boosted trees and a three-hidden-layer neural network on past weather at one Alexandria station. We evaluate 1-, 3-, and 6-hour forecasts on the same eligible timestamps and test a current-only neural-network ablation. We use a chronological split, with preprocessing and model fitting restricted to training data and model selection restricted to validation data. \input{abstract_results} In an independent three-seed sequence evaluation, 6-hour visibility MAE was 526 m for persistence and 824 m for the lower-error recurrent variant. Wave persistence led on height MAE; at 6 hours the GRU gave slightly lower period and direction errors. We also reproduce the repository's standalone tanker-physics example. These results evaluate forecasting and verify a prototype calculation; the complete navigation pipeline and safety benefits remain unvalidated.
+\end{abstract}
+
+\section{Introduction}
+Marine decision support systems need to know not only which model performs well on average, but also how errors change when visibility degrades. This study isolates the visibility module from the broader vessel decision-support architecture. We ask whether recent station history helps a multilayer perceptron (MLP) and whether the resulting model improves upon simpler competitors. We do not claim a new neural architecture, fog detection, or validated navigation control.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A timestamp-safe, station-only forecasting benchmark for 1, 3, and 6 hours.
+\item A common held-out evaluation of a deep MLP against persistence, Ridge, and boosted trees, with a matched MLP history ablation.
+\item An error breakdown for low-visibility conditions that reveals differences not captured by aggregate MAE.
+\end{itemize}
+
+\section{Related Work}
+\textbf{Station-based nowcasting.} Cordeiro et al. use machine learning to nowcast visibility and cloud ceiling at a Brazilian airport \cite{cordeiro}. Bartok et al. study fog nowcasting at Poprad-Tatry Airport using meteorological observations and camera-derived inputs \cite{bartok}. Both motivate testing observed conditions, but neither result transfers directly to a coastal maritime application. We predict continuous visibility rather than a fog label, using a single station without a camera.
+
+\textbf{Weather covariates and baselines.} NOAA's Integrated Surface Database combines reports across observation systems \cite{isd}. ERA5 provides hourly retrospective atmospheric fields \cite{era5}; their availability at forecast issuance would need a separate operational check. This study instead compares a station-only neural network with persistence and two tabular baselines on matched test rows. We use Adam for MLP optimization \cite{adam}.
+
+\section{Method}
+\subsection{Problem formulation}
+Let $v_t$ be visibility in metres at forecast origin $t$, and let $x_t$ contain the current station measurements. For a horizon $h \in \{1,3,6\}$ hours, the target is $v_{t+h}$. With lag set $L=\{1,2,3,6,12\}$, the full input is $z_t=[x_t, (x_{t-\ell})_{\ell\in L}]$. The ablation replaces $z_t$ with $x_t$. For each horizon the MLP minimizes squared error on standardized training labels with L2 regularization and selects a checkpoint on validation MAE in metres.
+
+\subsection{Forecasting methods}
+We use the current observed visibility, wind speed, temperature, dew point, pressure and dew-point depression. For lagged models, each of these six features is also looked up at offsets of 1, 2, 3, 6 and 12 hours. Missing exact-time lags stay missing. We compare the same MLP with and without those lags; this ablation tests the effect of adding the entire history feature block, not which individual covariate matters.
+
+Persistence returns the current visibility. Lagged Ridge is a linear baseline. Lagged histogram gradient boosting provides a nonlinear tabular baseline. The MLP has 64, 32 and 16 ReLU units, followed by a linear output. For each horizon it minimizes squared error on standardized targets. For Ridge and MLP, feature median imputation and scaling are fitted on training rows only. Trees handle missing covariates natively. Regression predictions are clipped at zero for evaluation.
+
+
+\subsection{Sequence forecasting}
+The branch implementation uses a single 32-unit recurrent layer (LSTM or GRU) and a two-layer output head. The visibility task takes 24 contiguous hourly inputs, including available retrospective ERA5 covariates, and predicts log-transformed visibility plus a below-1,000-m event logit for each studied horizon. Training combines smooth L1 regression loss and a weighted binary loss. The event threshold is chosen on validation F1. For waves, a joint output forecasts significant wave height, mean period (Tm02), and sine and cosine of wind-wave direction at 3 and 6 hours from twelve 3-hour inputs. Direction error uses the shortest angular distance. The persistence comparator uses the latest observation on the same scored pairs.
+
+\subsection{Navigation prototype and planned integration}
+The broader system would combine an environmental forecast, perception and tracking, vessel motion, depth and water level, then compare candidate advisory routes in a simulator. The present repository uses illustrative sinusoids for roll, pitch and heave, not calibrated coupled hydrodynamics. Its simplified grounding screen computes $\mathrm{UKC}=d-T-s-m$, subtracting draft $T$, assumed squat $s$ and downward motion allowance $m$ from water depth $d$. It estimates stopping distance as $v^2/(2a)$ for assumed constant deceleration $a$. These are prototype calculations with no operational validity.
+
+An eventual optimizer could minimize travel time plus collision, grounding, and uncertainty penalties subject to vessel-motion and chart constraints. We do not set those weights or run that optimizer. A credible follow-on would compare a fixed reactive policy and a forecast-assisted policy across matched scenarios, requiring aligned timestamps, common vertical datums, validated physics and explicit costs for unsafe or infeasible decisions.
+
+\section{Experimental Setup}
+\paragraph{Research questions.}
+\textbf{RQ1:} Does a deep MLP outperform persistence and lagged tabular baselines?
+\textbf{RQ2:} Does adding recent station history improve the same MLP?
+\textbf{RQ3:} How does error change on held-out cases with target visibility below 5 km?
+\textbf{RQ4:} How do the recurrent visibility and wave variants compare with persistence within their respective sequence cohorts?
+
+\paragraph{Dataset and split.}
+We downloaded the Global Hourly files indexed 2015--2024 for NOAA station 62318099999 (Alexandria International, Egypt) from the public archive. The repository's ISD parser converts composite fields and aggregates reports at identical timestamps. We do not interpolate target values. The split is chronological, 70/15/15 by distinct observation time, and each retained forecast target must be at exactly the stated horizon and in the same split as its origin. Current and target visibility must both be observed. Looking up an earlier lag across a partition boundary is permitted because that observation predates the forecast origin; no future targets cross the partition boundary.
+\input{coverage}
+\paragraph{Actual inputs by model.} The station-only MLP used only NOAA ISD Global Hourly observations from Alexandria International (62318099999). The visibility LSTM/GRU used the prepared \texttt{visibility\_hourly.csv}, which combines that station's observations with retrospective ERA5 atmospheric variables. The wave LSTM/GRU used \texttt{waverys\_hourly.csv}: 29,153 three-hour records at one offshore Alexandria-area WAVERYS reanalysis cell, from January 2015 to December 2024. Neither model was trained on Antwerp AIS, HYCOM, or perception imagery.
+
+\paragraph{Selection and compute.} Ridge regularization (0.1, 10, 100) and tree leaf limits (15, 31, 63) are selected on validation MAE. MLP training uses batches of 256, at most 45 epochs and six epochs of patience based on validation MAE, with fixed architecture and seeds 17, 42 and 73. The test data are not used to choose a model checkpoint or hyperparameter. Deterministic baselines are reported once because replication with different seeds does not introduce a stochastic component under this configuration. A full fresh-download reproduction on an AMD EPYC 9V74 CPU host took 73.1 seconds wall-clock, including data retrieval, preprocessing, training, and evaluation. OpenMP, OpenBLAS, and MKL were each capped at one thread. No GPU was used for the timed station-only reproduction. Individual model timings were not logged; this figure is not a real-time latency measurement.
+
+\paragraph{Independent sequence experiments.} The sequence inputs are the checksum-pinned prepared visibility and WAVERYS files at the upstream forecasting branch\ifanonymous\else\ (commit \texttt{841dfd5})\fi. Visibility records use the branch's original chronological split; exact-horizon labels were checked against the observed series and split boundaries. WAVERYS is offshore gridded reanalysis at one Alexandria-area cell \cite{waverys}, not buoy truth. Wave windows and their targets must stay within the same chronological split. Train-only median imputation and scaling are followed by appended missingness indicators. We use Adam at 0.001, batch size 1,024, at most eight epochs, validation patience of three, and seeds 17, 42 and 73. Complete recurrent windows select a different cohort from the station-only MLP; their errors are not ranked against the MLP. The private-run checkpoints cover all three seeds and are not required to regenerate the paper tables.
+
+\paragraph{Metrics.} We use mean absolute error (MAE) and root mean squared error (RMSE) in metres. We also report MAE conditional on observed target visibility under 5 km as a diagnostic subset, not as a forecast classification task. The standard deviations are across MLP seeds on the same test set. They do not measure sampling uncertainty or establish statistical significance.
+
+\ifanonymous\else
+\paragraph{Code.} The original repository is
+\href{https://github.com/Sohahossam/deep-learning-course-project}{the team's public GitHub repository}. The new benchmark and commands are in the accompanying updated code package.
+\fi
+
+\section{Results and Analysis}
+\subsection{Main results (RQ1)}
+\input{results_table}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.94\linewidth]{../results/noaa_study/visibility_mae.pdf}
+\caption{Held-out MAE by horizon. The second panel conditions evaluation on the observed visibility being below 5 km. Error bars are seed standard deviations for the two MLPs.}
+\label{fig:mae}
+\end{figure}
+\input{analysis}
+\FloatBarrier
+
+\subsection{Recurrent visibility and wave forecasts (RQ4)}
+\input{sequence_analysis}
+\input{sequence_tables}
+\FloatBarrier
+
+\subsection{Separate engineering and AIS evidence}
+Rerunning the original tanker module reproduced its recorded output. In its fixed illustrative case, maxima were 3.0 degrees roll, 1.44 degrees pitch, and 1.0 m heave. At 7 knots the model returned 2.798 m under-keel clearance and a 324.2 m stopping estimate from assumed inputs. These are repeatable outputs, not benchmark errors or safety margins for real vessels.
+
+The existing Antwerp AIS artifact reports 119.6 m average displacement error for a linear interpolation baseline on 57,762 missing points in 2,618 subtrajectories. This saved artifact was not rerun here. Interpolation uses observations on both sides of a gap and is distinct from causal prediction or multi-sensor tracking. The AIS corpus, weather station, wave grid and engineering example are independent sources, not synchronized inputs to an end-to-end benchmark.
+
+\subsection{Person 3 notebook: engineering inputs and reproduced cells}
+The supplied engineering notebook is separate from the neural forecast training. It performs speed screening on the Antwerp AIS training file \cite{antwerp}, and its saved wind case matches vessel speed and heading to a separate ERA5 wind extract (\texttt{antwerp\_wind\_era5.csv}) by nearest UTC time within 30 minutes. A retrospective nearest join can select a later weather timestamp. The wind-force estimate uses generic drag assumptions and illustrative projected areas; the cited published mooring study is a reference under different geometry and loading conditions \cite{yan}, not an independent force validation of this notebook.
+
+Selected notebook cells were rerun using the original file checksums. AIS cleaning reproduced 884,044 input records, with 6,657 unavailable speeds and 3 suspicious speeds marked missing and no rows removed. Derived wave parameters reused 29,153 WAVERYS records. The separate 1,200-sample roll, pitch, and heave demonstration is forced by a synthetic sinusoid, not by the observed wave series. The wind join could not be rerun independently without the original Antwerp ERA5 wind extract. HYCOM was explored for coverage; no current forcing was integrated into these results.
+\ifanonymous\else
+The accompanying repository package preserves the newer analysis in \texttt{notebooks/Person3\_Maritime\_Engineering.ipynb}; code, data roles, and input checks are recorded in the dataset guide and audit JSON.
+\fi
+
+\section{Conclusion}
+This benchmark provides measured and reproducible evidence for the visibility component using NOAA station observations. The results show why a single aggregate error is insufficient when low visibility matters. The separate sequence experiment also favored persistence on overall visibility MAE. The isolated physics run reproduced the repository calculation, but the broader maritime digital twin and coupled decision policy remain unvalidated.
+
+\section*{Limitations}
+This is one station, not a vessel or a multi-port evaluation. Timestamp coverage and reporting cadence are uneven; complete-case scoring may underrepresent periods with missing reports. The existing parser does not apply a dedicated audit of all NOAA observation quality flags. The low-visibility subset uses a numerical threshold, not verified fog labels. The station-only comparison excludes ERA5. The independent sequence run uses retrospective ERA5 covariates in the prepared data, so it does not establish operational feature availability or the effect of ERA5 itself. We did not test regional transfer or establish calibrated uncertainty, operational readiness or navigation safety. Seed spread alone cannot account for serial correlation. A prospective replication would hold out whole stations or seasons and use weather predictors available at issuance.
+
+\ifanonymous\else
+\section*{Author Contributions}
+\emph{Draft based on the team's supplied role breakdown. The roles describe the broader Maritime Guardian project; the experimental claims in this paper are limited to the station-only benchmark.}
+
+\begin{description}
+\item[Samira Saed] Data curation; investigation; writing -- original draft. Literature review, research gap, data collection and preprocessing. Writing: Introduction, Related Work, and dataset description.
+\item[Aya] Methodology; software; formal analysis; writing -- original draft. Environmental forecasting, uncertainty estimation, sensor reliability, model training and evaluation. Writing: forecasting methodology and results.
+\item[Mariam Nady] Methodology; investigation; writing -- original draft. Tanker dynamics, grounding and hydrodynamic risk, and maneuverability. Writing: physics-based methodology and engineering validation.
+\item[Wessam Nafea] Methodology; formal analysis; writing -- original draft. Navigation optimization, escape planning, active sensing, and optimization evaluation. Writing: mathematical formulation, proposed method, and optimization results.
+\item[Soha Hossam] Software; investigation; writing -- review and editing. Digital twin, integration, end-to-end experiment work, final paper assembly, and reproducibility. Writing: Experimental Setup, Results and Analysis, and Conclusion.
+\end{description}
+\fi
+\section*{LLM-Use Statement}
+ChatGPT assisted in reviewing the repository, implementing and testing the station-only experiment, and drafting the report. Results were generated by executing the repository code on the documented data. The team should review the code, data choices, figures and all claims before submission.
+\begin{thebibliography}{9}
+\bibitem{cordeiro} Cordeiro, F. M., Fran\c{c}a, G. B., Albuquerque Neto, F. L., and Gultepe, I. Visibility and Ceiling Nowcasting Using Artificial Intelligence Techniques for Aviation Applications. \emph{Atmosphere}, 12(12):1657, 2021. \href{https://doi.org/10.3390/atmos12121657}{doi:10.3390/atmos12121657}.
+\bibitem{bartok} Bartok, J., et al. Machine Learning-Based Fog Nowcasting for Aviation with the Aid of Camera Observations. \emph{Atmosphere}, 13(10):1684, 2022. \href{https://doi.org/10.3390/atmos13101684}{doi:10.3390/atmos13101684}.
+\bibitem{isd} NOAA National Centers for Environmental Information. Integrated Surface Database (Global Hourly). \url{https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database}.
+\bibitem{era5} Hersbach, H., et al. The ERA5 global reanalysis. \emph{Quarterly Journal of the Royal Meteorological Society}, 146:1999--2049, 2020. \href{https://doi.org/10.1002/qj.3803}{doi:10.1002/qj.3803}.
+\bibitem{waverys} Copernicus Marine Service. Global Ocean Waves Reanalysis (WAVERYS), product GLOBAL\_MULTIYEAR\_WAV\_001\_032. \href{https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/description}{Product description}.
+\bibitem{antwerp} Rotsides, C., Zaou, E., Dimitriou, N., and Arandjelovi\'c, O. AIS Vessel Trajectory Data from the Port of Antwerp, December 2023--January 2024. Mendeley Data, v1, 2026. \href{https://doi.org/10.17632/smb56stcdx.1}{doi:10.17632/smb56stcdx.1}.
+\bibitem{yan} Yan, K., et al. Computational Analysis for Estimation of Mooring Force Acting on Various Ships in Busan New Port. \emph{Journal of Marine Science and Engineering}, 11(9):1649, 2023. \href{https://doi.org/10.3390/jmse11091649}{doi:10.3390/jmse11091649}.
+\bibitem{adam} Kingma, D. P. and Ba, J. Adam: A Method for Stochastic Optimization. ICLR, 2015. \url{https://arxiv.org/abs/1412.6980}.
+\end{thebibliography}
+\appendix
+\section{Reproducibility Checklist}
+\begin{enumerate}
+\item \textbf{Claims and scope: Yes.} The abstract and introduction limit claims to one station and the reported forecasting benchmark.
+\item \textbf{Limitations: Yes.} See Limitations for coverage, reporting, geographic and operational constraints.
+\item \textbf{Theory: Not applicable.} No theorem or proof is claimed.
+\item \textbf{Experimental details: Yes.} Section 4 and Appendix B specify splits, tuning and training.
+\item \textbf{Statistical reporting: Yes.} Table 1 reports sample standard deviations for three MLP seeds on the same test rows. Deterministic baselines do not have seed bars.
+\item \textbf{Compute: Partial.} Section 4 records the CPU and total wall time for a full reproduction. Individual model times were not logged.
+\item \textbf{Code and data: Yes.} The accompanying package includes NOAA source URLs, SHA-256 checksums, seed results and the commands for the table and figure.
+\item \textbf{Data and software credit: Yes; reuse terms not audited.} NOAA and other referenced work are credited. Raw source data are not redistributed.
+\item \textbf{Broader impact: Yes.} A poorly calibrated forecast could convey false confidence during degraded visibility. The study does not validate incident prevention or automated control.
+\item \textbf{LLM use: Yes.} See the LLM-Use Statement.
+\end{enumerate}
+
+\section{Hyperparameters}
+\begin{center}
+\small
+\begin{tabular}{p{0.22\linewidth}p{0.70\linewidth}}
+\toprule
+Method & Configuration and selection \\
+\midrule
+Persistence & Current observed visibility; no training or tuning. \\
+Ridge & Train-only median imputation and standardization; $\alpha \in \{0.1,10,100\}$; validation MAE. \\
+Boosted trees & Leaf budget $\in \{15,31,63\}$; 110 boosting iterations; default learning rate 0.1; validation MAE. \\
+MLP & ReLU 64/32/16; Adam at initial learning rate 0.001; L2 coefficient 0.01; batch 256; at most 45 epochs; patience 6 with validation MAE; seeds 17, 42, 73. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Integration and reproducibility boundary}
+The measured core uses station visibility and wave reanalysis. ERA5 appears in retrospective sequence covariates. AIS reconstruction is separate, and the engineering prototype uses assumed parameters. The project plan also identifies thermal/RGB perception (MassMIND and MODD2), multisensor tracking (Autoferry or HAXR), independent buoy observations (NOAA NDBC), bathymetry (GEBCO) and validated vessel-simulation options (MSS). Those are proposed resources, not trained models or evaluated integrated modules in this paper.
+
+\section{Additional results}
+The accompanying metrics include per-seed errors, split time ranges, eligible row counts, subset coverage, and selected baseline settings by horizon. Errors on cases below 5 km are conditional diagnostics and should not be read as low-visibility classification scores.
+\end{document}
