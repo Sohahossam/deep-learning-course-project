@@ -1,0 +1,8 @@
+{
+  "evaluated_subtrajectories": 2618,
+  "evaluated_missing_points": 57762,
+  "ADE_m": 119.59658816175022,
+  "RMSE_m": 176.90069031763147,
+  "P90_ADE_m": 243.01705464229164,
+  "FDE_m": 0.0002457909921213525
+}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/sequence-inputs/
+rerun/
+*.aux
+*.log
+*.blg
+*.out

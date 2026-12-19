@@ -1,0 +1,12 @@
+\section{Visibility changes at six hours}\label{sec:trans}
+We group forecast pairs by their initial and final visibility. Thresholds in Table~\ref{tab:transitions} refer to reported visibility. Each comparison uses the same cases for every model.
+\begin{table}[htbp]\caption{Six-hour MAE in metres by visibility at the two endpoints. Days count distinct UTC origin dates within each row and can overlap. MLP values show mean $\pm$ seed SD.}\label{tab:transitions}
+\tstart{lrrrrrr}
+\hd{Change (km)}&\hd{Cases}&\hd{Days}&\hd{Persistence}&\hd{Trees}&\hd{Current MLP}&\hd{MLP, lags}\\
+\midrule
+\inputrows tables/transitions.tex
+\tend
+\subsection*{What is known when the forecast is issued?}
+Grouping only by the initial report gives a different view. In the 121 cases starting below 5~km, six-hour MAE was 5,432~m for persistence, 2,519~m for trees and 2,479~m for the lagged MLP. Visibility recovered to at least 5~km in 99 of those cases. Across the 6,795 cases starting at or above 5~km, persistence led with 405~m, followed by trees at 474~m and the lagged MLP at 487~m.
+
+This pattern emerged on the test set. A rule that switches models by initial visibility would need evaluation on a new period.

@@ -1,0 +1,22 @@
+\section{Method}
+\subsection{Forecast targets and information available at issuance}
+Let $v_t$ denote reported visibility in metres at time $t$. A forecast issued at $t$ estimates $v_{t+h}$ at a lead time $h\in\{1,3,6\}$ hours. For each lead we fit a separate station model. The persistence baseline repeats the current observation, $\hat v^{\,P}_{t+h}=v_t$. It has access to the same current visibility as the trained models.
+
+The station vector $x_t$ contains visibility, wind speed, air temperature, dew point, sea-level pressure and the difference between temperature and dew point. We build a second input by appending the same measurements at five earlier clock times,
+\begin{equation}
+ z_t=[x_t,x_{t-1},x_{t-2},x_{t-3},x_{t-6},x_{t-12}].
+ \label{eq:lags}
+\end{equation}
+Here the subscripts measure hours. Missing observations at the specified times remain missing until preprocessing. Earlier observations may fall in a previous partition because they precede issuance. Both the forecast origin and its target must lie in the same partition.
+
+\subsection{Station models and history ablation}
+We compare lagged Ridge regression, histogram gradient boosting and a feedforward MLP using scikit-learn~\cite{scikit}. Ridge fits a linear relationship with a squared-coefficient penalty. The trees can model interactions and handle missing values directly. For Ridge and the MLP, we replace missing inputs with training medians and standardize each feature using training statistics.
+
+The MLP has three hidden layers of 64, 32 and 16 rectified linear units and one linear output. It minimizes squared error on standardized visibility with an L2 penalty on weights. We transform its output back to metres and truncate negative predictions at zero. We apply the same lower bound when scoring Ridge and trees.
+
+The history ablation compares the six current inputs with all 36 inputs in Eq.~\eqref{eq:lags}. We hold the eligible rows, hidden layers, seeds and training procedure fixed. The lagged network has more first-layer weights, so this comparison measures the effect of the complete input change. It cannot identify which lag contributes most.
+
+\subsection{Recurrent visibility and wave models}
+A long short-term memory network (LSTM)~\cite{lstm} or gated recurrent unit (GRU)~\cite{gru} processes the sequence. The last hidden state of a single 32-unit layer passes through a 32-unit linear layer, a ReLU and a final linear layer. Each input channel has a corresponding missing-value indicator. We fit median imputation and scaling on the training partition, then append the indicators.
+
+The visibility models use 24 hourly observations to predict log visibility and a below-1-km event score. The wave models use 12 three-hourly states to predict height, period and wind-wave direction jointly at three and six hours. Appendix~\ref{sec:loss} gives the losses and transformations.

@@ -1,0 +1,18 @@
+\section{Results and Analysis}
+\subsection{The preferred station model depends on the error measure}\label{sec:station}
+Persistence had the lowest MAE at every lead time, and boosted trees had the lowest RMSE (Table~\ref{tab:station}). The RMSE gap widened from 95~m at one hour to 380~m at six hours. At six hours, switching from persistence to trees reduced RMSE by 24.3\% and increased MAE by 3.6\%.
+
+\begin{table}[htbp]\caption{Alexandria station errors in metres. The last column includes only targets below 5~km. Bold values mark the lowest mean within each lead and column. Neural entries give mean $\pm$ sample SD over three seeds.}\label{tab:station}
+\tstart{llrrr}
+\hd{Lead}&\hd{Model}&\hd{MAE}&\hd{RMSE}&\hd{MAE below 5 km}\\
+\midrule
+\inputrows tables/station.tex
+\tend
+
+\subsection{How much do the test weeks matter?}
+We used a paired block bootstrap~\cite{block} to preserve local dependence. From the first scored date we formed nonoverlapping weeks, keeping 91, 91 and 90 nonempty blocks. Each of 5,000 draws resampled the same number of blocks with replacement, keeping forecasts paired by issue time. Figure~\ref{fig:paired} reports the 2.5th and 97.5th percentiles of the differences without refitting.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/paired_errors.pdf}
+\caption{Boosted trees minus persistence. Dots show observed differences and lines show 95\% bootstrap intervals. Negative values favor trees. Each panel has its own horizontal scale.}\label{fig:paired}\end{figure}
+
+At six hours, the MAE interval spans zero ($-32$ to $+62$~m), whereas the RMSE interval favors trees ($-474$ to $-276$~m). One- and fourteen-day blocks gave the same qualitative results. These intervals describe variation across the test period for fixed models at one station.

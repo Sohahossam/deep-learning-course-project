@@ -1,0 +1,25 @@
+\subsection{Recurrent visibility forecasts and rare events}\label{sec:recur}
+We recomputed persistence on the eligible sequence windows. Their split and inputs differ from the station benchmark.
+
+\begin{table}[htbp]\caption{Visibility sequence results. Lower errors and Brier scores are better. Higher F1 is better. The event is observed visibility below 1~km. The original persistence comparison supplied a hard event label only, so its probability score is omitted.}\label{tab:vis}
+\tstart{llrrrr}
+\hd{Lead}&\hd{Model}&\hd{MAE (m)}&\hd{RMSE (m)}&\hd{F1}&\hd{Brier score}\\
+\midrule
+\inputrows tables/visibility.tex
+\tend
+
+Table~\ref{tab:vis} shows that persistence again had the lowest MAE at each lead. At six hours, the LSTM reduced RMSE by 249~m relative to persistence using unrounded scores, while increasing MAE by 297~m. At one hour, the GRU had a much smaller MAE than the LSTM (435 versus 659~m). At six hours their order reversed. Differences between the sequence and station tables cannot isolate the value of ERA5 or recurrence.
+
+\lead{Event scores.} Only 11, 10 and 8 positive targets were available at the three leads. At six hours the GRU's mean F1 of 0.12 was close to the persistence score of 0.11. The result is sensitive to a handful of cases. A reading below 1~km does not establish that fog caused the low visibility.
+
+For a simple probability reference, we assigned each test case the corresponding training event fraction. The resulting Brier scores were 0.0021, 0.0019 and 0.0016. Both networks scored worse than this constant predictor at every lead. The positive-class weighting in Eq.~\eqref{eq:loss} changes the training objective, and choosing a threshold by F1 does not calibrate the scores.
+
+\subsection{Wave height, period and direction}
+\begin{table}[htbp]\caption{Errors on 4,360 shared WAVERYS test windows. The first two outcomes use MAE. Direction uses the shortest angular distance for wind waves. Neural values are means $\pm$ seed SD.}\label{tab:waves}
+\tstart{llrrr}
+\hd{Lead}&\hd{Model}&\hd{Height (m)}&\hd{Period (s)}&\hd{Direction ($^\circ$)}\\
+\midrule
+\inputrows tables/waves.tex
+\tend
+
+Table~\ref{tab:waves} compares the three wave targets. Persistence led all three wave outcomes at three hours and retained the lowest height MAE at six hours. At six hours, the GRU reduced period error by 0.006~s and direction error by $0.56^\circ$ using unrounded means. Its period advantage was smaller than its 0.010~s seed SD, and one seed lost to persistence. The GRU reduced direction error in all three runs. A comparison at one grid point cannot establish whether the gains transfer to other sea states or locations.

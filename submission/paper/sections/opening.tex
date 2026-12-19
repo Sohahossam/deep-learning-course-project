@@ -1,0 +1,21 @@
+\begin{abstract}
+We tested whether neural forecasts improve on repeating the latest coastal observation. At Alexandria International, persistence minimized visibility mean absolute error (MAE) at one, three and six hours. At six hours, boosted trees lowered root mean squared error from 1,565 to 1,185 m but raised MAE from 492 to 510 m. Targets below 5 km made up 1.82\% of cases and 21.3\% of the absolute error of persistence. Adding recent weather history reduced neural MAE on these cases by 684 m. Separate recurrent tests favored persistence for visibility and wave height. A gated recurrent unit slightly improved six-hour wave period and direction. A separate tanker sensitivity study quantified the dependence of calculated clearance on assumed inputs.
+\end{abstract}
+\section{Introduction}
+When visibility falls from 10 to 3 km, repeating the latest observation misses by 7 km. When the reports agree, the same forecast is exact. A method that is accurate on average may therefore perform poorly during a change that matters to a vessel crew. Waves introduce a separate concern because vertical motion can reduce the space beneath a hull~\cite{pianc}.
+
+\lead{Research gap.} Short airport nowcasts and offshore wave studies leave open whether learning from recent observations improves on persistence near Alexandria under matched test conditions. We find that the answer depends on the cost assigned to a large miss. At six hours, trees cut visibility RMSE by 24.3\% but increased MAE by 3.6\%.
+
+\lead{RQ1.} Which station forecasts minimize MAE and RMSE? \lead{RQ2.} Does recent history help a multilayer perceptron (MLP), particularly below 5 km? \lead{RQ3.} Do recurrent networks improve on persistence for visibility or waves?
+
+\lead{Contributions.}
+\begin{itemize}
+\item We compare five station predictors on matched cases and quantify uncertainty using paired weekly samples (Section~\ref{sec:station}).
+\item We measure the effect of history and separate deterioration from recovery across 5 km (Section~\ref{sec:history}).
+\item We compare recurrent networks on two independent tasks and examine rare events (Section~\ref{sec:recur}).
+\item We check tanker parameters against a reference hull and reproduce 144 sensitivity cases (Appendix~\ref{sec:eng}).
+\end{itemize}
+\section{Related Work}
+Cordeiro et al.~\cite{cordeiro} used 15-minute airport observations in Rio de Janeiro to predict visibility and cloud ceiling up to an hour ahead. Bartok et al.~\cite{bartok} combined weather and camera observations for a 30-minute forecast of fog with visibility below 300~m. We estimate visibility in metres over longer horizons. We also score a separate event, visibility below 1~km, regardless of the cause.
+
+Minuzzi and Farina~\cite{minuzzi} trained long short-term memory networks on reanalysis and buoy observations for South Atlantic waves. Our single-cell experiment measures agreement with a gridded product. In both tasks, evaluating only unusually adverse outcomes can distort model rankings~\cite{lerch}. We therefore report full-sample scores before examining individual visibility regimes.

@@ -1,0 +1,17 @@
+{
+  "1": {
+    "training_frequency": 0.0040669349714043635,
+    "test_frequency": 0.002070393374741201,
+    "constant_training_rate_brier": 0.002070093024362235
+  },
+  "3": {
+    "training_frequency": 0.003898720869108113,
+    "test_frequency": 0.0019440124416796269,
+    "constant_training_rate_brier": 0.0019440541423424815
+  },
+  "6": {
+    "training_frequency": 0.00367258871597117,
+    "test_frequency": 0.0016313213703099511,
+    "constant_training_rate_brier": 0.001632826933273184
+  }
+}

@@ -1,0 +1,59 @@
+% Main entry for the named course paper. See README.md for other builds.
+\newif\iflncs
+\newif\ifanonymous
+\ifdefined\SpringerBuild\lncstrue\else\lncsfalse\fi
+\ifdefined\AnonymousBuild\anonymoustrue\else\anonymousfalse\fi
+\iflncs
+\documentclass[runningheads]{llncs}
+\usepackage{lmodern}
+\else
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,centering]{geometry}
+\usepackage{lmodern}\renewcommand{\rmdefault}{ptm}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[round,authoryear]{natbib}
+\renewcommand{\cite}{\citep}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{microtype,amsmath,graphicx,booktabs,array,tabularx,ragged2e,xurl}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newcommand{\commit}{227e1b091d77deadba57a691b35c0219ceac834a}
+\newcommand{\repository}{https://github.com/Sohahossam/deep-learning-course-project}
+\newcommand{\snapshot}{\href{\repository/tree/\commit}{\texttt{227e1b0}}}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\makeatletter\let\inputrows\@@input\makeatother
+\newcommand{\tstart}[1]{\small\setlength{\tabcolsep}{2pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\tend}{\bottomrule\end{tabular*}\end{table}}
+\newcommand{\hd}[1]{\textbf{#1}}
+\begin{document}
+\title{Deep Learning for Coastal Visibility and Wave Forecasting}
+\iflncs
+\titlerunning{Coastal Visibility and Wave Forecasting}
+\ifanonymous\author{Anonymous authors}\authorrunning{Anonymous authors}\institute{}\else
+\author{Samira Saed \and Aya \and Mariam Nady \and Wessam Nafea \and Soha Hossam}
+\authorrunning{S. Saed et al.}
+\institute{Alamein International University (AIU), Egypt\\Maritime Guardian AI, supervised by Dr. Essam Abdellatif}
+\fi
+\else
+\date{}
+\ifanonymous\author{Anonymous authors}\else
+\author{Samira Saed, Aya, Mariam Nady, Wessam Nafea and Soha Hossam\\
+Alamein International University (AIU), Egypt\\
+Maritime Guardian AI, supervised by Dr. Essam Abdellatif}
+\fi
+\fi
+\maketitle
+\input{sections/opening}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/station}
+\input{sections/conditions}
+\input{sections/recurrent}
+\input{sections/discussion}
+\input{sections/declarations}
+\input{sections/endmatter}
+\input{sections/transitions}
+\input{sections/engineering}
+\input{sections/detail}
+\end{document}

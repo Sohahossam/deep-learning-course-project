@@ -1,0 +1,40 @@
+\section{Engineering checks and sensitivity analysis}\label{sec:eng}
+\subsection{Which tanker do the parameters describe?}
+The project's \texttt{vessel\_model.py} specifies length $L=320$ m, beam $B=58$ m and static draft $T=20.8$ m. These match the full-scale KVLCC2 reference dimensions~\cite{simman}. The file provides no measured loading record. We therefore check its inputs against the benchmark before interpreting its output.
+
+For a freely floating hull at rest, Archimedes' principle and vertical equilibrium give~\cite{physics}
+\begin{equation}
+\nabla=m/\rho,\qquad m=\rho\nabla,\qquad F_B=\rho g\nabla=mg .
+\end{equation}
+Here $\nabla$ denotes displaced volume in m$^3$, $m$ is displacement mass in kg and $F_B$ is buoyancy in newtons. With assumed seawater density $\rho=1{,}025$ kg/m$^3$, $g=9.81$ m/s$^2$ and repository mass $312{,}000{,}000$ kg, we obtain $304{,}390.24$ m$^3$ and $3.061\times10^9$ N.
+
+SIMMAN gives $312{,}622$ m$^3$ and block coefficient $C_B=0.8098$~\cite{simman}. At the assumed density this implies $320{,}437{,}550$ kg. The repository volume is 2.63\% lower. A second check, $\nabla=C_B LBT$, gives $316{,}559.36$ m$^3$ using the code's $C_B=0.82$. The three values describe inconsistent loading assumptions. We keep the original parameters for reproducibility and treat this as a generic tanker. Matching three dimensions alone does not validate its response.
+
+\subsection{Prescribed motion and clearance}
+The code prescribes a regular wave of height $H=2$ m and period $P=8$ s. With amplitude $A=H/2$, angular frequency $\omega=2\pi/P$ and unit loading factor, \texttt{vessel\_dynamics.py} uses
+\begin{align}
+z(t)&=A\sin(\omega t),\\
+\phi(t)&=(3^\circ/\mathrm{m})A\sin(\omega t),\\
+\theta(t)&=(1.5^\circ/\mathrm{m})A\sin(\omega t+0.5).
+\end{align}
+Time is in seconds and the phase offset is in radians. Sampling at one-second intervals from 0 to 60 s gives absolute peaks of 1.00 m heave, $3.00^\circ$ roll and $1.44^\circ$ pitch. The continuous pitch amplitude is $1.50^\circ$. Sampling explains the difference. The gains are assumptions. The model omits damping, resonance, loading-dependent response and wave heading.
+
+For positive depth $D$ below a chart datum and water level $\eta$ above that same datum, our clearance accounting follows the separation of water level, vessel and bed allowances in channel design~\cite{pianc}. The code's simplified allowance is
+\begin{equation}
+ S=0.01 C_B V^2,\qquad K=D+\eta-T-S-A ,
+\end{equation}
+where $K$ is under-keel clearance (UKC), $S$ is squat in metres and $V$ is speed in knots. The coefficient in \texttt{ukc\_model.py} has units m/kn$^2$. It approximates speed-dependent sinkage without accounting for blockage or changing depth. The input 25 m is an assumed available depth, with zero additional tide. No survey or local datum was supplied. At 7 kn, $S=0.4018$ m and $K=2.7982$ m. Replacing 25 m by 24.5 m at low water would reduce $K$ to 2.2982 m. The code uses heave alone for the motion allowance. Roll and pitch can lower a hull extremity, but their peaks are not subtracted independently. Adding a tide correction to an already corrected depth would count it twice.
+
+\subsection{Stopping and maneuvering}
+For constant braking magnitude $a=0.02$ m/s$^2$, initial speed $u=0.514444V$ m/s and zero terminal speed, kinematics gives $d=u^2/(2a)$~\cite{physics}. At 7 kn the estimate is 324.2 m. The prescribed acceleration implicitly fixes the ratio of net force to effective mass. With fixed braking force, greater inertia would lengthen the stop. The example omits engine reversal time, added mass dynamics, current and variable drag. The assumed turning diameter of $4L=1{,}280$ m gives a nominal radius of 640 m. A comparison would require matching approach speed, water depth, rudder angle, loading and propulsion orders. The geometry reference supplies no matched stopping run for these assumptions.
+
+\subsection{Response to speed, depth, waves and loading}
+We crossed speeds of 5, 7, 9 and 11 kn with depths of 23, 25 and 27 m, wave heights of 1, 2, 3 and 4 m and drafts of 19.8, 20.8 and 21.8 m. All 144 computed cases matched the corresponding repository functions. Table~\ref{tab:sens} varies one input at a time. Draft changes are geometric perturbations with fixed $C_B$ and motion gains. They do not represent hydrostatically rebalanced load cases.
+\begin{table}[htbp]
+\caption{Sensitivity around the 7 kn example. Distances are in metres. Motion columns show sampled absolute peaks.}\label{tab:sens}
+\tstart{lrrrrrr}
+Input changed & Squat & Heave & Roll ($^\circ$) & Pitch ($^\circ$) & UKC & Stop\\\midrule
+\inputrows tables/sensitivity.tex
+\tend
+Across the grid, clearance ranged from $-1.792$ to 6.495 m. Of 144 cases, 39 fell below the illustrative 1 m margin, including 18 at or below zero. These counts depend on our choice of grid and cannot estimate grounding probability. Increasing speed from 5 to 11 kn multiplies both squat and stopping distance by 4.84. Each extra metre of wave height removes 0.5 m of clearance. Depth and draft have opposite one-for-one effects. Invariance of squat to depth and motion to speed exposes limitations of the equations.
+

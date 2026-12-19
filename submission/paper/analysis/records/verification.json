@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-19",
+  "project": "https://github.com/Sohahossam/deep-learning-course-project",
+  "revision": "227e1b091d77deadba57a691b35c0219ceac834a",
+  "sequence_source_revision": "841dfd57fc5d154d3f37040f52292c4f704e6c85",
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "torch": "2.5.1+cpu",
+    "cpu": "AMD EPYC 9V74",
+    "station_threads": 1,
+    "torch_threads": 2
+  },
+  "elapsed_seconds_cached_inputs": {
+    "station": 39.442,
+    "sequence_17": 140.017,
+    "sequence_42": 132.504,
+    "sequence_73": 133.236
+  },
+  "test_count": 17,
+  "failed_tests": 0,
+  "verified_input_sha256": {
+    "2015.csv": "8fc8d8e9b3edd4cf3b691068071e27c1fb1bee43ac509bba9195b1e5e0bdd72e",
+    "2016.csv": "e94a27c852f731edbc46852294e78b69b8380a00f8a1cabc2cf916cb09a8f61a",
+    "2017.csv": "6f9d0bfff95f2d6cfaaccd1d172ca110bc19f33f0ad0c414a5a32ef1ebbdeb12",
+    "2018.csv": "de92d70c016d604067bae1b057fd665f4959de6084f30079cd7a78a1c1c6e070",
+    "2019.csv": "804109e83d7fa6b2360ffdb992e757dc9a7d1535455e23ffc1fbab44980e251b",
+    "2020.csv": "2bce69118653b69c3c28cf41eb91a5a874d7d5a5018214ce1dd7490f996220ef",
+    "2021.csv": "f65bcdb38de19d56c794bee971bbdb154eff196eedf600e865b003182708c4aa",
+    "2022.csv": "8a0f83158b68a85c621c8d27ee79af3b759eb5769bdd1202dfafae3bb3f4ad09",
+    "2023.csv": "50a53a91889d839db7223f18cbe98318a5881f243759ef682a02576cb403aeef",
+    "2024.csv": "eee611dc809f02795a4f7455c03e4a2a5d5a3fa0afcd9996c733138bff450e6a",
+    "visibility_hourly.csv": "c8ef3fadf00cc3ff68dfad3591a362b9cbb3f17e692102014f15613ea523055c",
+    "waverys_hourly.csv": "2f97724e5201ddd21985e133355a7e66ed0260d69fff05e4236a121660395d9a"
+  },
+  "results": {
+    "metrics.json": {
+      "reference_sha256": "73166ece6218221449badd991917fbc68bf677b363620ba448f6c65a1302ce28",
+      "rerun_sha256": "73166ece6218221449badd991917fbc68bf677b363620ba448f6c65a1302ce28"
+    },
+    "table.csv": {
+      "reference_sha256": "13bc31fe2113f2a4b144c37dfc5873eed0bdc70e51417fd8581cf725c364482e",
+      "rerun_sha256": "13bc31fe2113f2a4b144c37dfc5873eed0bdc70e51417fd8581cf725c364482e"
+    },
+    "physics_model_results.json": {
+      "reference_sha256": "ba341585cfc8033a3ecbefb9fdb5fe3b46c76af7dd1b70d0011df58865f426fe",
+      "rerun_sha256": "ba341585cfc8033a3ecbefb9fdb5fe3b46c76af7dd1b70d0011df58865f426fe"
+    },
+    "sequence/seed_17.json": {
+      "reference_sha256": "cb03cd0e49cbef210abb936b5cb3c252ba4cfd03444121a8b6a95be5d9db22ff",
+      "rerun_sha256": "cb03cd0e49cbef210abb936b5cb3c252ba4cfd03444121a8b6a95be5d9db22ff"
+    },
+    "sequence/seed_42.json": {
+      "reference_sha256": "72092ff0ebfd98966dc13512110f716dbcbe341430c47a4788e4e28714a9aff4",
+      "rerun_sha256": "72092ff0ebfd98966dc13512110f716dbcbe341430c47a4788e4e28714a9aff4"
+    },
+    "sequence/seed_73.json": {
+      "reference_sha256": "e8a92d4495cfb7c90aab86d73c2cdca2d0c057128dfd432ae2e739cab0f448e1",
+      "rerun_sha256": "e8a92d4495cfb7c90aab86d73c2cdca2d0c057128dfd432ae2e739cab0f448e1"
+    }
+  },
+  "checkpoints": {
+    "models/17/visibility_1h_gru.pt": {
+      "reference_sha256": "b78cd45b137c8bc98bafe1d2c94c4c574438aec2a63869a4c51711a64945328c",
+      "rerun_sha256": "b78cd45b137c8bc98bafe1d2c94c4c574438aec2a63869a4c51711a64945328c"
+    },
+    "models/17/visibility_1h_lstm.pt": {
+      "reference_sha256": "83e282c5f977a4ed12f867d5cb1e84544a6f23e84c23ab65c14929c527e9889e",
+      "rerun_sha256": "83e282c5f977a4ed12f867d5cb1e84544a6f23e84c23ab65c14929c527e9889e"
+    },
+    "models/17/visibility_3h_gru.pt": {
+      "reference_sha256": "7513d44b38027910d66818e5df5d91ef073cf3c90cea2184bd18065d659a3449",
+      "rerun_sha256": "7513d44b38027910d66818e5df5d91ef073cf3c90cea2184bd18065d659a3449"
+    },
+    "models/17/visibility_3h_lstm.pt": {
+      "reference_sha256": "23c527aaf336f5a9cf77bd5f976a7b3585d4ba684876fcb80df1f3b09b08fde2",
+      "rerun_sha256": "23c527aaf336f5a9cf77bd5f976a7b3585d4ba684876fcb80df1f3b09b08fde2"
+    },
+    "models/17/visibility_6h_gru.pt": {
+      "reference_sha256": "0a69adeffb3cbd06ee83c7576ef0f5e0f74781f13298f5054418092bf4c16f33",
+      "rerun_sha256": "0a69adeffb3cbd06ee83c7576ef0f5e0f74781f13298f5054418092bf4c16f33"
+    },
+    "models/17/visibility_6h_lstm.pt": {
+      "reference_sha256": "feb36e40c5a69d2547e3e76e0d44f576a8346246a8a8e83e5a51abf6f3963e7d",
+      "rerun_sha256": "feb36e40c5a69d2547e3e76e0d44f576a8346246a8a8e83e5a51abf6f3963e7d"
+    },
+    "models/17/waves_gru.pt": {
+      "reference_sha256": "98b64db66c7d695565460505278c7a5059b8f278191062478844c6d47efa8e4c",
+      "rerun_sha256": "98b64db66c7d695565460505278c7a5059b8f278191062478844c6d47efa8e4c"
+    },
+    "models/17/waves_lstm.pt": {
+      "reference_sha256": "ce61512188531f1970a2d5bfc49fa1844aec3c92868139ecb0ad8aa072512b30",
+      "rerun_sha256": "ce61512188531f1970a2d5bfc49fa1844aec3c92868139ecb0ad8aa072512b30"
+    },
+    "models/42/visibility_1h_gru.pt": {
+      "reference_sha256": "d70f6f095659d4258447c3aa990a9c2c6d66f231b2eb8dc8b4a382d781e3be3b",
+      "rerun_sha256": "d70f6f095659d4258447c3aa990a9c2c6d66f231b2eb8dc8b4a382d781e3be3b"
+    },
+    "models/42/visibility_1h_lstm.pt": {
+      "reference_sha256": "fa5c486e542e8e1adfc55f697e7e6e8442fec512bae9e505711fc1befcd29e99",
+      "rerun_sha256": "fa5c486e542e8e1adfc55f697e7e6e8442fec512bae9e505711fc1befcd29e99"
+    },
+    "models/42/visibility_3h_gru.pt": {
+      "reference_sha256": "4317ae5b78353a3adb649b26cb76a75197de3a35db36bad24ff6efe960ba571a",
+      "rerun_sha256": "4317ae5b78353a3adb649b26cb76a75197de3a35db36bad24ff6efe960ba571a"
+    },
+    "models/42/visibility_3h_lstm.pt": {
+      "reference_sha256": "39a2c8f350855325543559b6186ceebaa17a586576246a9be4659927b5427bd0",
+      "rerun_sha256": "39a2c8f350855325543559b6186ceebaa17a586576246a9be4659927b5427bd0"
+    },
+    "models/42/visibility_6h_gru.pt": {
+      "reference_sha256": "8705a41fed1fcfe27e42052d9171c7750fd6f4a71c7743d90357b5388df53e7a",
+      "rerun_sha256": "8705a41fed1fcfe27e42052d9171c7750fd6f4a71c7743d90357b5388df53e7a"
+    },
+    "models/42/visibility_6h_lstm.pt": {
+      "reference_sha256": "e5c35ddf80a869ef404e58e48954da955dc55e08ed9944c664cf1e14259a3f0f",
+      "rerun_sha256": "e5c35ddf80a869ef404e58e48954da955dc55e08ed9944c664cf1e14259a3f0f"
+    },
+    "models/42/waves_gru.pt": {
+      "reference_sha256": "b9e24e1d0944eb6f67f2f452138474ab2d23e683ab1c59ef408f13b3830f5b26",
+      "rerun_sha256": "b9e24e1d0944eb6f67f2f452138474ab2d23e683ab1c59ef408f13b3830f5b26"
+    },
+    "models/42/waves_lstm.pt": {
+      "reference_sha256": "b1ac02efddad4a9dbf6699908ffbb26645fb450ecbd7a9804ef1395513006ec8",
+      "rerun_sha256": "b1ac02efddad4a9dbf6699908ffbb26645fb450ecbd7a9804ef1395513006ec8"
+    },
+    "models/73/visibility_1h_gru.pt": {
+      "reference_sha256": "99f183ea9885a208a3f86ee7f8d6485232084c1ca81c2bf75e616359cca2efc3",
+      "rerun_sha256": "99f183ea9885a208a3f86ee7f8d6485232084c1ca81c2bf75e616359cca2efc3"
+    },
+    "models/73/visibility_1h_lstm.pt": {
+      "reference_sha256": "6cfb1b860467264b9d385f6e41c3487e46ed04f56449450c4ad649b41faa6a8c",
+      "rerun_sha256": "6cfb1b860467264b9d385f6e41c3487e46ed04f56449450c4ad649b41faa6a8c"
+    },
+    "models/73/visibility_3h_gru.pt": {
+      "reference_sha256": "771466156498f79f32703921ddd1950dcdfe831bac17ab0e00602cac47d0738c",
+      "rerun_sha256": "771466156498f79f32703921ddd1950dcdfe831bac17ab0e00602cac47d0738c"
+    },
+    "models/73/visibility_3h_lstm.pt": {
+      "reference_sha256": "0bc5c0200ad33079cccf5f3b65ef8c74964df0b15c122047caadec6aa6b713e5",
+      "rerun_sha256": "0bc5c0200ad33079cccf5f3b65ef8c74964df0b15c122047caadec6aa6b713e5"
+    },
+    "models/73/visibility_6h_gru.pt": {
+      "reference_sha256": "f515b6fec198cb774c61ac335724c255209d98c847d1e6023c115f9eb373aab4",
+      "rerun_sha256": "f515b6fec198cb774c61ac335724c255209d98c847d1e6023c115f9eb373aab4"
+    },
+    "models/73/visibility_6h_lstm.pt": {
+      "reference_sha256": "6c01fcb5547613b36a6a82ac58814087f458da91fd922258692454ae308a6e47",
+      "rerun_sha256": "6c01fcb5547613b36a6a82ac58814087f458da91fd922258692454ae308a6e47"
+    },
+    "models/73/waves_gru.pt": {
+      "reference_sha256": "2fa6dfa2e7998b8bf2a2ec8a05d6f86158298f64d44d18523a836a3e5efc8b1a",
+      "rerun_sha256": "2fa6dfa2e7998b8bf2a2ec8a05d6f86158298f64d44d18523a836a3e5efc8b1a"
+    },
+    "models/73/waves_lstm.pt": {
+      "reference_sha256": "a1424439c95fd49f13f995bf90cd913cf22665f7f192a4f76ffb9cf8e8c9e724",
+      "rerun_sha256": "a1424439c95fd49f13f995bf90cd913cf22665f7f192a4f76ffb9cf8e8c9e724"
+    }
+  },
+  "archived_only": [
+    "data/processed/ais/reconstruction_metrics.json"
+  ]
+}

@@ -1,0 +1,5 @@
+-r requirements-sequence.txt
+xarray==2024.11.0
+netCDF4==1.7.6
+pyproj==3.8.0
+pyarrow==26.0.1

@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 17,
+    "file": "visibility_1h_gru.pt",
+    "sha256": "b78cd45b137c8bc98bafe1d2c94c4c574438aec2a63869a4c51711a64945328c"
+  },
+  {
+    "seed": 17,
+    "file": "visibility_1h_lstm.pt",
+    "sha256": "83e282c5f977a4ed12f867d5cb1e84544a6f23e84c23ab65c14929c527e9889e"
+  },
+  {
+    "seed": 17,
+    "file": "visibility_3h_gru.pt",
+    "sha256": "7513d44b38027910d66818e5df5d91ef073cf3c90cea2184bd18065d659a3449"
+  },
+  {
+    "seed": 17,
+    "file": "visibility_3h_lstm.pt",
+    "sha256": "23c527aaf336f5a9cf77bd5f976a7b3585d4ba684876fcb80df1f3b09b08fde2"
+  },
+  {
+    "seed": 17,
+    "file": "visibility_6h_gru.pt",
+    "sha256": "0a69adeffb3cbd06ee83c7576ef0f5e0f74781f13298f5054418092bf4c16f33"
+  },
+  {
+    "seed": 17,
+    "file": "visibility_6h_lstm.pt",
+    "sha256": "feb36e40c5a69d2547e3e76e0d44f576a8346246a8a8e83e5a51abf6f3963e7d"
+  },
+  {
+    "seed": 17,
+    "file": "waves_gru.pt",
+    "sha256": "98b64db66c7d695565460505278c7a5059b8f278191062478844c6d47efa8e4c"
+  },
+  {
+    "seed": 17,
+    "file": "waves_lstm.pt",
+    "sha256": "ce61512188531f1970a2d5bfc49fa1844aec3c92868139ecb0ad8aa072512b30"
+  },
+  {
+    "seed": 42,
+    "file": "visibility_1h_gru.pt",
+    "sha256": "d70f6f095659d4258447c3aa990a9c2c6d66f231b2eb8dc8b4a382d781e3be3b"
+  },
+  {
+    "seed": 42,
+    "file": "visibility_1h_lstm.pt",
+    "sha256": "fa5c486e542e8e1adfc55f697e7e6e8442fec512bae9e505711fc1befcd29e99"
+  },
+  {
+    "seed": 42,
+    "file": "visibility_3h_gru.pt",
+    "sha256": "4317ae5b78353a3adb649b26cb76a75197de3a35db36bad24ff6efe960ba571a"
+  },
+  {
+    "seed": 42,
+    "file": "visibility_3h_lstm.pt",
+    "sha256": "39a2c8f350855325543559b6186ceebaa17a586576246a9be4659927b5427bd0"
+  },
+  {
+    "seed": 42,
+    "file": "visibility_6h_gru.pt",
+    "sha256": "8705a41fed1fcfe27e42052d9171c7750fd6f4a71c7743d90357b5388df53e7a"
+  },
+  {
+    "seed": 42,
+    "file": "visibility_6h_lstm.pt",
+    "sha256": "e5c35ddf80a869ef404e58e48954da955dc55e08ed9944c664cf1e14259a3f0f"
+  },
+  {
+    "seed": 42,
+    "file": "waves_gru.pt",
+    "sha256": "b9e24e1d0944eb6f67f2f452138474ab2d23e683ab1c59ef408f13b3830f5b26"
+  },
+  {
+    "seed": 42,
+    "file": "waves_lstm.pt",
+    "sha256": "b1ac02efddad4a9dbf6699908ffbb26645fb450ecbd7a9804ef1395513006ec8"
+  },
+  {
+    "seed": 73,
+    "file": "visibility_1h_gru.pt",
+    "sha256": "99f183ea9885a208a3f86ee7f8d6485232084c1ca81c2bf75e616359cca2efc3"
+  },
+  {
+    "seed": 73,
+    "file": "visibility_1h_lstm.pt",
+    "sha256": "6cfb1b860467264b9d385f6e41c3487e46ed04f56449450c4ad649b41faa6a8c"
+  },
+  {
+    "seed": 73,
+    "file": "visibility_3h_gru.pt",
+    "sha256": "771466156498f79f32703921ddd1950dcdfe831bac17ab0e00602cac47d0738c"
+  },
+  {
+    "seed": 73,
+    "file": "visibility_3h_lstm.pt",
+    "sha256": "0bc5c0200ad33079cccf5f3b65ef8c74964df0b15c122047caadec6aa6b713e5"
+  },
+  {
+    "seed": 73,
+    "file": "visibility_6h_gru.pt",
+    "sha256": "f515b6fec198cb774c61ac335724c255209d98c847d1e6023c115f9eb373aab4"
+  },
+  {
+    "seed": 73,
+    "file": "visibility_6h_lstm.pt",
+    "sha256": "6c01fcb5547613b36a6a82ac58814087f458da91fd922258692454ae308a6e47"
+  },
+  {
+    "seed": 73,
+    "file": "waves_gru.pt",
+    "sha256": "2fa6dfa2e7998b8bf2a2ec8a05d6f86158298f64d44d18523a836a3e5efc8b1a"
+  },
+  {
+    "seed": 73,
+    "file": "waves_lstm.pt",
+    "sha256": "a1424439c95fd49f13f995bf90cd913cf22665f7f192a4f76ffb9cf8e8c9e724"
+  }
+]

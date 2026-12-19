@@ -1,0 +1,17 @@
+\subsection{What changes when the model sees recent history?}\label{sec:history}
+At one hour, adding lags raised MLP MAE by 27.2~m. At three and six hours it lowered MAE by 1.4 and 14.3~m, respectively. The six-hour difference varied by seed. With lagged inputs, MAE increased by 9.0~m for seed 17 and decreased by 32.3 and 19.6~m for seeds 42 and 73. The paired seven-day bootstrap interval for the mean difference across seeds was $-34$ to $+6$~m.
+
+For targets below 5~km, history reduced MLP MAE by 240, 298 and 684~m at one, three and six hours. All three seeds improved at six hours, yet the lagged MLP still missed by an average of 5,615~m.
+
+\subsection{A small fraction of targets accounts for substantial error}
+At six hours, 6,456 of 6,916 targets (93.3\%) fell between 9,900 and 10,000~m. The target exactly matched the current reported value in 4,838 cases (70.0\%). This concentration helps explain the low MAE of persistence. The recorded distances also reflect reporting conventions and the aggregation of coincident reports. Exact agreement need not mean that physical conditions stayed constant.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/rare_cases.pdf}
+\caption{Cases with observed target visibility below 5~km. The right panel divides their summed absolute persistence error by the summed absolute persistence error over all cases at that lead.}\label{fig:rare}\end{figure}
+
+Figure~\ref{fig:rare} shows the disproportionate error contribution of low visibility. At six hours, just 126 targets were below 5~km. Persistence MAE reached 5,760~m for these cases, compared with 395~m for the other 6,790 targets. Appendix~\ref{sec:trans} (Table~\ref{tab:transitions}) separates declines from recoveries.
+
+
+
+Trees reduced MAE relative to persistence by 967~m on declines across 5~km and by 4,334~m on recoveries, using unrounded scores. Persistence performed best when both readings were below 5~km, a group of just 22 pairs from seven dates. These groups depend on the future observation, so they can only explain errors after the fact~\cite{lerch}.
+

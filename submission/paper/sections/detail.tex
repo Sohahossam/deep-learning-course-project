@@ -1,0 +1,13 @@
+\section{Loss functions and training settings}\label{sec:loss}
+\lead{Visibility.} For each lead, 24 consecutive hourly timestamps supply six station variables and six retrospective atmospheric variables. The network produces a predicted log distance $a$ and an event logit $b$. With $y=v_{t+h}$ and $c=\mathbf{1}\{y<1{,}000\}$, the per-example loss is
+\begin{equation}
+ \mathcal{L}_{v} = \operatorname{SmoothL1}\!\left(a-\log(1+y)\right)
+                  +0.5\,\operatorname{BCE}_{w}(b,c).
+ \label{eq:loss}
+\end{equation}
+Binary cross-entropy (BCE) weights positives by the training ratio of negatives to positives, $w$, clipped to $[1,50]$. For regression we clip $a$ to $[0,20]$ and report $\exp(a)-1$ metres. We select the decision threshold for the event score $\operatorname{sigmoid}(b)$ by maximizing validation F1.
+
+\lead{Waves.} Twelve inputs spaced three hours apart predict two future states jointly, at three and six hours. Each state contains significant wave height $H_s$, mean period $T_{m02}$, and the sine and cosine of wind-wave direction. The head outputs eight numbers. We standardize height and period using the training targets, retain both angular components on their original scale and apply smooth L1 loss. We recover the angle with $\operatorname{atan2}(\sin\theta,\cos\theta)$.
+
+Validation MAE selected Ridge $\alpha$ from $\{0.1,10,100\}$ and tree leaf limits from $\{15,31,63\}$. At one, three and six hours the selected values were $(10,100,100)$ and $(31,15,31)$, respectively. Boosting used 110 iterations, learning rate 0.1 and seed 42 for selection. Refitting the selected trees with seeds 17, 42 and 73 gave identical test predictions at every lead (zero seed SD). Ridge and persistence are deterministic. Neural models used Adam~\cite{adam} at 0.001 with seeds 17, 42 and 73. The MLP used a penalty of 0.01, batches of 256, up to 45 epochs and patience of six epochs on validation MAE. The recurrent networks used batches of 1,024, up to eight epochs, gradient norm clipping at 1 and patience of three epochs on validation loss.
+

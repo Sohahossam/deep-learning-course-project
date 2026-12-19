@@ -1,0 +1,49 @@
+{
+  "rows": 29153,
+  "date_range": {
+    "start": "2015-01-01T21:00:00+00:00",
+    "end": "2024-12-23T21:00:00+00:00"
+  },
+  "selected_grid_point": {
+    "latitude": 31.200000762939453,
+    "longitude": 29.99999237060547
+  },
+  "cadence_hours": 3.0,
+  "missing_fraction": {
+    "wave_hs_m": 0.0,
+    "wave_mean_period_s": 0.0,
+    "wind_wave_direction_deg": 0.0,
+    "wind_wave_direction_sin": 0.0,
+    "wind_wave_direction_cos": 0.0
+  },
+  "quantiles": {
+    "wave_hs_m": {
+      "0": 0.05999999865889549,
+      "0.25": 0.4699999988079071,
+      "0.5": 0.6800000071525574,
+      "0.75": 0.9800000190734863,
+      "1": 4.309999942779541
+    },
+    "wave_mean_period_s": {
+      "0": 1.5499999523162842,
+      "0.25": 3.5399999618530273,
+      "0.5": 4.130000114440918,
+      "0.75": 4.730000019073486,
+      "1": 9.210000038146973
+    }
+  },
+  "source": {
+    "file_name": "cmems_mod_glo_wav_my_0.2deg_PT3H-i_1797499880856.nc",
+    "sha256": "204d88c5fc131036fb76fad4df8b836c21aec4313926ad791ad434279a405570",
+    "size_bytes": 2347285,
+    "provider": "Copernicus Marine Service - WAVERYS",
+    "product_id": "GLOBAL_MULTIYEAR_WAV_001_032",
+    "dataset_id": "cmems_mod_glo_wav_my_0.2deg_PT3H-i_202411",
+    "source_url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/services",
+    "variable_definitions": {
+      "VHM0": "significant wave height in metres",
+      "VTM02": "mean period Tm02 in seconds",
+      "VMDR_WW": "mean wind-wave direction in degrees"
+    }
+  }
+}

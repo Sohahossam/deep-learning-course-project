@@ -1,0 +1,24 @@
+\section{Experimental Setup}
+\subsection{Observation sources and chronological splits}
+We evaluate separate experiments. Alexandria station pairs, hourly station--ERA5 windows and offshore WAVERYS windows have different eligibility rules (Table~\ref{tab:counts}).  The tanker calculations use synthetic inputs.
+ 
+\lead{Station benchmark.} NOAA Global Hourly files for Alexandria International, Egypt (station 62318099999) contain 88,162 reports for 2015--2024~\cite{noaa}. Decoding missing values and taking field medians across coincident reports left 67,415 UTC timestamps. Visibility was missing at 9.5\% of timestamps and sea-level pressure at 68.7\%.
+
+A chronological 70/15/15 split yielded 47,190 training, 10,112 validation and 10,113 test timestamps. Testing starts on 14 November 2021. A pair must be $h$ rows and $h$ hours apart, with both visibility readings observed in the same split. This rule can exclude valid pairs in irregular data. The archive extends to December 2024, but the last eligible origins fall on 8--9 August 2023, depending on lead time.
+
+\lead{Visibility sequences.} We retain the original splits after removing pre-2015 rows. Testing starts on 21 September 2021. ERA5 supplies temperature, dew point, their difference, pressure, cloud fraction and wind speed~\cite{era5}. We check targets and timestamps, form complete windows within each split and score both models and persistence only when current visibility is observed.
+
+\lead{Wave sequences.} Copernicus Marine WAVERYS~\cite{waves} supplies 29,153 three-hourly records at the grid point near $31.20^\circ$N, $30.00^\circ$E, from 1 January 2015 to 23 December 2024. The chronological 70/15/15 split puts the test boundary on 26 June 2023. Each input window and both targets must lie in one split. These are retrospective gridded estimates, with no independent buoy evaluation.
+
+\begin{table}[htbp]\caption{Sample counts after eligibility filtering. The last column counts test targets below 5~km and 1~km, respectively. Dashes mark unreported or inapplicable counts.}\label{tab:counts}
+\tstart{llrrrr}
+\hd{Experiment} & \hd{Lead} & \hd{Train} & \hd{Validation} & \hd{Test} & \hd{Low counts}\\
+\midrule
+\inputrows tables/samples.tex 
+\tend
+
+\subsection{Training and model selection}
+Validation MAE selected Ridge penalties and tree sizes. We used Adam~\cite{adam} at 0.001 using seeds 17, 42 and 73 and stopped on validation performance. Appendix~\ref{sec:loss} reports the search grids and stopping criteria.
+
+\subsection{Scoring}
+For errors $e_i=\hat y_i-y_i$ on $n$ matched test cases, we report mean absolute error $\mathrm{MAE}=\sum_i|e_i|/n$ and root mean squared error $\mathrm{RMSE}=\sqrt{\sum_i e_i^2/n}$. RMSE gives greater weight to large misses~\cite{hodson}. Direction error is the shorter angular distance on a circle. For the below-1-km event, F1 is the harmonic mean of precision and recall. The binary Brier score~\cite{brier} averages $(p_i-c_i)^2$ over test cases. We report means and sample standard deviations over three neural runs on the same test cases.

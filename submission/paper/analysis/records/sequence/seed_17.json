@@ -1,0 +1,325 @@
+{
+  "method": {
+    "architectures": [
+      "LSTM",
+      "GRU"
+    ],
+    "seed": 17,
+    "epochs": 8,
+    "batch_size": 1024,
+    "tasks": "both",
+    "torch_version": "2.5.1+cpu",
+    "sequence_length_visibility_hours": 24,
+    "sequence_length_waves_steps": 12,
+    "visibility_horizons_hours": [
+      1,
+      3,
+      6
+    ],
+    "wave_horizons_hours": [
+      3,
+      6
+    ],
+    "split_policy": "Chronological train/validation/test. Samples cannot cross split boundaries or missing time steps. Imputation/scaling fit on train only.",
+    "visibility_label": "Visibility below 1000 m; proxy label, not confirmed fog."
+  },
+  "visibility": {
+    "1": {
+      "samples": {
+        "train": 23605,
+        "validation": 9506,
+        "test": 5314
+      },
+      "train_low_visibility_events": 96,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.08978612720966339,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_1h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 198.16163162527258,
+              "RMSE_m": 847.8411616764552,
+              "samples": 5313
+            },
+            "MAE_m": 585.2800903320312,
+            "RMSE_m": 1118.4050026712148
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.495329886674881,
+            "persistence_F1": 0.7272727272727273,
+            "F1": 0.5925925925925926,
+            "precision": 0.5,
+            "recall": 0.7272727272727273,
+            "average_precision": 0.6005730380730381,
+            "Brier": 0.007606483995914459,
+            "test_events": 11,
+            "test_samples": 5313
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.028384637087583542,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_1h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 198.16163162527258,
+              "RMSE_m": 847.8411616764552,
+              "samples": 5313
+            },
+            "MAE_m": 465.2712097167969,
+            "RMSE_m": 938.3663996542076
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.9049268960952759,
+            "persistence_F1": 0.7272727272727273,
+            "F1": 0.5925925925925926,
+            "precision": 0.5,
+            "recall": 0.7272727272727273,
+            "average_precision": 0.6603563413908242,
+            "Brier": 0.009808279573917389,
+            "test_events": 11,
+            "test_samples": 5313
+          }
+        }
+      }
+    },
+    "3": {
+      "samples": {
+        "train": 22828,
+        "validation": 9345,
+        "test": 5147
+      },
+      "train_low_visibility_events": 89,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.14777177572250366,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_3h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 372.6464121716204,
+              "RMSE_m": 1292.5182070063556,
+              "samples": 5144
+            },
+            "MAE_m": 824.3356323242188,
+            "RMSE_m": 1385.8312938449615
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.2798910439014435,
+            "persistence_F1": 0.38095238095238093,
+            "F1": 0.27586206896551724,
+            "precision": 0.21052631578947367,
+            "recall": 0.4,
+            "average_precision": 0.2642927342927343,
+            "Brier": 0.018535228446125984,
+            "test_events": 10,
+            "test_samples": 5144
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.086390919983387,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_3h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 372.6464121716204,
+              "RMSE_m": 1292.5182070063556,
+              "samples": 5144
+            },
+            "MAE_m": 753.7882690429688,
+            "RMSE_m": 1368.773949562162
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.7305417060852051,
+            "persistence_F1": 0.38095238095238093,
+            "F1": 0.37037037037037035,
+            "precision": 0.29411764705882354,
+            "recall": 0.5,
+            "average_precision": 0.3147350780454548,
+            "Brier": 0.0147910937666893,
+            "test_events": 10,
+            "test_samples": 5144
+          }
+        }
+      }
+    },
+    "6": {
+      "samples": {
+        "train": 21783,
+        "validation": 9118,
+        "test": 4909
+      },
+      "train_low_visibility_events": 80,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.16371212899684906,
+            "best_epoch": 6
+          },
+          "checkpoint": "visibility_6h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 526.4920145006787,
+              "RMSE_m": 1634.202671109972,
+              "samples": 4904
+            },
+            "MAE_m": 771.6895141601562,
+            "RMSE_m": 1352.0777067165925
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.13081815838813782,
+            "persistence_F1": 0.10526315789473684,
+            "F1": 0.037037037037037035,
+            "precision": 0.021739130434782608,
+            "recall": 0.125,
+            "average_precision": 0.037657754602373895,
+            "Brier": 0.014736808836460114,
+            "test_events": 8,
+            "test_samples": 4904
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.161973774433136,
+            "best_epoch": 8
+          },
+          "checkpoint": "visibility_6h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 526.4920145006787,
+              "RMSE_m": 1634.202671109972,
+              "samples": 4904
+            },
+            "MAE_m": 829.551513671875,
+            "RMSE_m": 1387.1990214096895
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.18517208099365234,
+            "persistence_F1": 0.10526315789473684,
+            "F1": 0.11594202898550725,
+            "precision": 0.06557377049180328,
+            "recall": 0.5,
+            "average_precision": 0.04064670205227385,
+            "Brier": 0.01921108551323414,
+            "test_events": 8,
+            "test_samples": 4904
+          }
+        }
+      }
+    }
+  },
+  "waves": {
+    "samples": {
+      "train": 20394,
+      "validation": 4360,
+      "test": 4360
+    },
+    "input_steps": 12,
+    "input_history_hours": 36,
+    "forecast_horizons_hours": [
+      3,
+      6
+    ],
+    "models": {
+      "lstm": {
+        "training": {
+          "best_validation_loss": 0.06282759457826614,
+          "best_epoch": 8
+        },
+        "horizons": {
+          "3h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.04898165166378021,
+              "mean_wave_period_MAE_s": 0.20304358005523682,
+              "wind_wave_direction_circular_MAE_deg": 15.524983406066895
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.07148461043834686,
+              "RMSE_m": 0.09636696416908613
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.24761304259300232,
+              "RMSE_s": 0.35673795209776
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 17.100685119628906
+            }
+          },
+          "6h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.08720871806144714,
+              "mean_wave_period_MAE_s": 0.3450137674808502,
+              "wind_wave_direction_circular_MAE_deg": 25.721397399902344
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.09356781840324402,
+              "RMSE_m": 0.1316545510212989
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.3468663692474365,
+              "RMSE_s": 0.4785017517569992
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 25.826435089111328
+            }
+          }
+        },
+        "checkpoint": "waves_lstm.pt"
+      },
+      "gru": {
+        "training": {
+          "best_validation_loss": 0.05838027223944664,
+          "best_epoch": 8
+        },
+        "horizons": {
+          "3h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.04898165166378021,
+              "mean_wave_period_MAE_s": 0.20304358005523682,
+              "wind_wave_direction_circular_MAE_deg": 15.524983406066895
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.06306156516075134,
+              "RMSE_m": 0.08889185908824283
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.21844525635242462,
+              "RMSE_s": 0.3255478262835913
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 15.767413139343262
+            }
+          },
+          "6h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.08720871806144714,
+              "mean_wave_period_MAE_s": 0.3450137674808502,
+              "wind_wave_direction_circular_MAE_deg": 25.721397399902344
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.09068730473518372,
+              "RMSE_m": 0.13247491202046457
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.32872095704078674,
+              "RMSE_s": 0.46369579160305413
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 25.01171112060547
+            }
+          }
+        },
+        "checkpoint": "waves_gru.pt"
+      }
+    }
+  }
+}

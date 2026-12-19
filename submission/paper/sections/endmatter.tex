@@ -1,0 +1,26 @@
+\iflncs\bibliographystyle{splncs04}\else\bibliographystyle{plainnat}\fi
+\bibliography{references}
+\clearpage
+\appendix
+\renewcommand{\theHsection}{app.\Alph{section}}
+\section{Reproducibility Checklist}
+\begin{enumerate}
+\item \textbf{Claims (yes).} Sections 1 and 5 distinguish station, sequence and wave results. The engineering grid is an independent computation.
+\item \textbf{Limitations (yes).} The limitations after the conclusion cover missingness, geography, retrospective inputs and physical assumptions.
+\item \textbf{Theory (not applicable).} We make no theorem claims. Appendix~\ref{sec:eng} specifies the engineering assumptions.
+\item \textbf{Experimental details (yes).} Sections 3 and 4 and Appendix~\ref{sec:loss} describe the inputs, temporal partitions, models, tuning and scoring rules.
+\item \textbf{Statistical reporting (yes).} Neural scores show three-seed means and sample SDs. Figure~\ref{fig:paired} reports paired block intervals.
+\item \textbf{Compute (partial).} Appendix~\ref{sec:comp} reports hardware and complete run times. Timing excludes data transfer and separate diagnostics.
+\item \textbf{Code and data (yes).} The code archive provides scripts, recorded outputs, input hashes, a test suite and commands for all tables and figures. Provider access is required to retrain.
+\item \textbf{Licences (partial).} The Port of Antwerp AIS dataset~\cite{ais} uses CC BY 4.0. NOAA~\cite{noaa}, ERA5~\cite{era5} and WAVERYS~\cite{waves} remain subject to provider terms. No raw datasets are redistributed. The base repository does not specify a general software licence.
+\item \textbf{Broader impact (yes).} A missed deterioration could expose crews to harm, while frequent false alerts could delay traffic. Independent local testing and human oversight are essential. We report aggregate vessel statistics only.
+\item \textbf{LLM use (yes).} The disclosure follows the limitations and any named contributions.
+\end{enumerate}
+\section{Computation and data provenance}\label{sec:comp}
+\ifanonymous\else
+\lead{Experiment code.} \url{https://github.com/Sohahossam/deep-learning-course-project}. The original experiment revision is \snapshot{}. The accompanying code archive includes the revised analyses and manuscript.
+\fi
+
+\lead{Runtime.} The reference environment used Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 and PyTorch 2.5.1 on an AMD EPYC 9V74 CPU. With cached inputs, the single-threaded station run took 39.4 s. Two-thread recurrent runs took 140.0, 132.5 and 133.2 s for seeds 17, 42 and 73. These four runs took about 445 s in total. All ten station files and both sequence inputs matched the recorded hashes. The original reruns matched the six recorded results and all 24 checkpoint hashes.
+
+\lead{Separate archived analysis.} The Port of Antwerp automatic identification system (AIS) records~\cite{ais} yielded an archived mean displacement error of 119.6 m over 57,762 missing positions in 2,618 track segments. These interpolations use both endpoints of each gap. We checked the stored aggregate without repeating the reconstruction. It provides no forecasting evidence for Alexandria.

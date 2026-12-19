@@ -1,0 +1,49 @@
+test_constant_braking (test_engineering.EngineeringChecks.test_constant_braking) ... ok
+test_depth_and_draft_offset (test_engineering.EngineeringChecks.test_depth_and_draft_offset) ... ok
+test_displacement (test_engineering.EngineeringChecks.test_displacement) ... ok
+test_heave_deducted_once (test_engineering.EngineeringChecks.test_heave_deducted_once) ... ok
+test_reference (test_engineering.EngineeringChecks.test_reference) ... ok
+test_speed_squared (test_engineering.EngineeringChecks.test_speed_squared) ... ok
+test_ais_linear_reconstruction_recovers_straight_line (test_prepare_visibility_data.PrepareVisibilityDataTests.test_ais_linear_reconstruction_recovers_straight_line) ... ok
+test_build_targets_does_not_bridge_hour_gaps (test_prepare_visibility_data.PrepareVisibilityDataTests.test_build_targets_does_not_bridge_hour_gaps) ... ok
+test_build_targets_does_not_cross_split_boundaries (test_prepare_visibility_data.PrepareVisibilityDataTests.test_build_targets_does_not_cross_split_boundaries) ... ok
+test_load_waverys_normalizes_timestamp_timezone (test_prepare_visibility_data.PrepareVisibilityDataTests.test_load_waverys_normalizes_timestamp_timezone) ... ok
+test_missing_visibility_is_not_labeled_as_clear (test_prepare_visibility_data.PrepareVisibilityDataTests.test_missing_visibility_is_not_labeled_as_clear) ... ok
+test_labels_match_observations (test_sequence_validation.SequenceTests.test_labels_match_observations) ... ok
+test_seed_reaches_training_entrypoint (test_sequence_validation.SequenceTests.test_seed_reaches_training_entrypoint) ... ok
+test_target_cannot_reach_next_split (test_sequence_validation.SequenceTests.test_target_cannot_reach_next_split) ... ok
+test_future_target_cannot_cross_split (test_visibility_study.StudyTests.test_future_target_cannot_cross_split) ... ok
+test_lag_is_exact_and_past_only (test_visibility_study.StudyTests.test_lag_is_exact_and_past_only) ... ok
+test_smoke_same_heldout_counts (test_visibility_study.StudyTests.test_smoke_same_heldout_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.808s
+
+OK
+{
+  "method": {
+    "architectures": [
+      "LSTM",
+      "GRU"
+    ],
+    "seed": 73,
+    "epochs": 8,
+    "batch_size": 1024,
+    "tasks": "visibility",
+    "torch_version": "2.5.1+cpu",
+    "sequence_length_visibility_hours": 24,
+    "sequence_length_waves_steps": 12,
+    "visibility_horizons_hours": [
+      1,
+      3,
+      6
+    ],
+    "wave_horizons_hours": [
+      3,
+      6
+    ],
+    "split_policy": "Chronological train/validation/test. Samples cannot cross split boundaries or missing time steps. Imputation/scaling fit on train only.",
+    "visibility_label": "Visibility below 1000 m; proxy label, not confirmed fog."
+  },
+  "visibility": {}
+}
