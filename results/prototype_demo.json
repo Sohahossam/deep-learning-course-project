@@ -1,0 +1,48 @@
+{
+  "data_type": "synthetic illustration; not measured model performance",
+  "route_screen": [
+    {
+      "name": "deeper_detour",
+      "ukc_m": 7.6,
+      "travel_hours": 1.5714,
+      "score": 1.9314,
+      "feasible": true,
+      "rejection_reasons": []
+    },
+    {
+      "name": "short_shallow",
+      "ukc_m": 0.6,
+      "travel_hours": 1.0,
+      "score": 1.54,
+      "feasible": false,
+      "rejection_reasons": [
+        "UKC below threshold"
+      ]
+    },
+    {
+      "name": "traffic_hotspot",
+      "ukc_m": 8.6,
+      "travel_hours": 1.2857,
+      "score": 2.5857,
+      "feasible": false,
+      "rejection_reasons": [
+        "Collision risk above threshold"
+      ]
+    }
+  ],
+  "calibration_radius_m": 300.0,
+  "illustrative_intervals_m": [
+    [
+      400.0,
+      1000.0
+    ],
+    [
+      2200.0,
+      2800.0
+    ],
+    [
+      5700.0,
+      6300.0
+    ]
+  ]
+}
