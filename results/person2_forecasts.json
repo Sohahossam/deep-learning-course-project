@@ -1,0 +1,321 @@
+{
+  "method": {
+    "architectures": [
+      "LSTM",
+      "GRU"
+    ],
+    "seed": 42,
+    "sequence_length_visibility_hours": 24,
+    "sequence_length_waves_steps": 12,
+    "visibility_horizons_hours": [
+      1,
+      3,
+      6
+    ],
+    "wave_horizons_hours": [
+      3,
+      6
+    ],
+    "split_policy": "Chronological train/validation/test. Samples cannot cross split boundaries or missing time steps. Imputation/scaling fit on train only.",
+    "visibility_label": "Visibility below 1000 m; proxy label, not confirmed fog."
+  },
+  "visibility": {
+    "1": {
+      "samples": {
+        "train": 23605,
+        "validation": 9506,
+        "test": 5314
+      },
+      "train_low_visibility_events": 96,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.08688788115978241,
+            "best_epoch": 8
+          },
+          "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\visibility_1h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 198.16163162527258,
+              "RMSE_m": 847.8411616764552,
+              "samples": 5313
+            },
+            "MAE_m": 683.4542846679688,
+            "RMSE_m": 1117.7513699387714
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.4358656704425812,
+            "persistence_F1": 0.7272727272727273,
+            "F1": 0.5384615384615384,
+            "precision": 0.4666666666666667,
+            "recall": 0.6363636363636364,
+            "average_precision": 0.5269530578354108,
+            "Brier": 0.0067908020931700275,
+            "test_events": 11,
+            "test_samples": 5313
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.02520756423473358,
+            "best_epoch": 8
+          },
+          "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\visibility_1h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 198.16163162527258,
+              "RMSE_m": 847.8411616764552,
+              "samples": 5313
+            },
+            "MAE_m": 409.58807373046875,
+            "RMSE_m": 856.9452287048455
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.9116360545158386,
+            "persistence_F1": 0.7272727272727273,
+            "F1": 0.5833333333333334,
+            "precision": 0.5384615384615384,
+            "recall": 0.6363636363636364,
+            "average_precision": 0.6315533088260361,
+            "Brier": 0.01012540552567813,
+            "test_events": 11,
+            "test_samples": 5313
+          }
+        }
+      }
+    },
+    "3": {
+      "samples": {
+        "train": 22828,
+        "validation": 9345,
+        "test": 5147
+      },
+      "train_low_visibility_events": 89,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.14939811825752258,
+            "best_epoch": 8
+          },
+          "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\visibility_3h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 372.6464121716204,
+              "RMSE_m": 1292.5182070063556,
+              "samples": 5144
+            },
+            "MAE_m": 832.5126342773438,
+            "RMSE_m": 1398.1383157613557
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.27763962745666504,
+            "persistence_F1": 0.38095238095238093,
+            "F1": 0.3333333333333333,
+            "precision": 0.25,
+            "recall": 0.5,
+            "average_precision": 0.29773600618001184,
+            "Brier": 0.01737864322257032,
+            "test_events": 10,
+            "test_samples": 5144
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.06156482174992561,
+            "best_epoch": 8
+          },
+          "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\visibility_3h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 372.6464121716204,
+              "RMSE_m": 1292.5182070063556,
+              "samples": 5144
+            },
+            "MAE_m": 714.469482421875,
+            "RMSE_m": 1226.3191366850638
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.7939631342887878,
+            "persistence_F1": 0.38095238095238093,
+            "F1": 0.32,
+            "precision": 0.26666666666666666,
+            "recall": 0.4,
+            "average_precision": 0.2581500721500722,
+            "Brier": 0.013928874369169028,
+            "test_events": 10,
+            "test_samples": 5144
+          }
+        }
+      }
+    },
+    "6": {
+      "samples": {
+        "train": 21783,
+        "validation": 9118,
+        "test": 4909
+      },
+      "train_low_visibility_events": 80,
+      "models": {
+        "lstm": {
+          "training": {
+            "best_validation_loss": 0.16774749755859375,
+            "best_epoch": 7
+          },
+          "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\visibility_6h_lstm.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 526.4920145006787,
+              "RMSE_m": 1634.202671109972,
+              "samples": 4904
+            },
+            "MAE_m": 842.8826293945312,
+            "RMSE_m": 1390.9596058117575
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.145339697599411,
+            "persistence_F1": 0.10526315789473684,
+            "F1": 0.09345794392523364,
+            "precision": 0.050505050505050504,
+            "recall": 0.625,
+            "average_precision": 0.05246329697002172,
+            "Brier": 0.01907002206196289,
+            "test_events": 8,
+            "test_samples": 4904
+          }
+        },
+        "gru": {
+          "training": {
+            "best_validation_loss": 0.1182529628276825,
+            "best_epoch": 8
+          },
+          "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\visibility_6h_gru.pt",
+          "visibility": {
+            "persistence": {
+              "MAE_m": 526.4920145006787,
+              "RMSE_m": 1634.202671109972,
+              "samples": 4904
+            },
+            "MAE_m": 820.8485717773438,
+            "RMSE_m": 1395.2144548419787
+          },
+          "low_visibility": {
+            "validation_f1_threshold": 0.5474855303764343,
+            "persistence_F1": 0.10526315789473684,
+            "F1": 0.16666666666666666,
+            "precision": 0.10714285714285714,
+            "recall": 0.375,
+            "average_precision": 0.06611168621852032,
+            "Brier": 0.03379978506030089,
+            "test_events": 8,
+            "test_samples": 4904
+          }
+        }
+      }
+    }
+  },
+  "waves": {
+    "samples": {
+      "train": 20394,
+      "validation": 4360,
+      "test": 4360
+    },
+    "input_steps": 12,
+    "input_history_hours": 36,
+    "forecast_horizons_hours": [
+      3,
+      6
+    ],
+    "models": {
+      "lstm": {
+        "training": {
+          "best_validation_loss": 0.06289494037628174,
+          "best_epoch": 8
+        },
+        "horizons": {
+          "3h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.04898165166378021,
+              "mean_wave_period_MAE_s": 0.20304358005523682,
+              "wind_wave_direction_circular_MAE_deg": 15.524983406066895
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.05939364805817604,
+              "RMSE_m": 0.08555615681760848
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.23433075845241547,
+              "RMSE_s": 0.34106460604053257
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 18.18892478942871
+            }
+          },
+          "6h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.08720871806144714,
+              "mean_wave_period_MAE_s": 0.3450137674808502,
+              "wind_wave_direction_circular_MAE_deg": 25.721397399902344
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.0935228019952774,
+              "RMSE_m": 0.1331702491037079
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.3394812345504761,
+              "RMSE_s": 0.47036534769706245
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 26.272653579711914
+            }
+          }
+        },
+        "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\waves_lstm.pt"
+      },
+      "gru": {
+        "training": {
+          "best_validation_loss": 0.06368212401866913,
+          "best_epoch": 8
+        },
+        "horizons": {
+          "3h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.04898165166378021,
+              "mean_wave_period_MAE_s": 0.20304358005523682,
+              "wind_wave_direction_circular_MAE_deg": 15.524983406066895
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.0701008290052414,
+              "RMSE_m": 0.0960876369857953
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.25401854515075684,
+              "RMSE_s": 0.3596323998849764
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 16.84421730041504
+            }
+          },
+          "6h": {
+            "persistence": {
+              "significant_wave_height_MAE_m": 0.08720871806144714,
+              "mean_wave_period_MAE_s": 0.3450137674808502,
+              "wind_wave_direction_circular_MAE_deg": 25.721397399902344
+            },
+            "significant_wave_height": {
+              "MAE_m": 0.1035156100988388,
+              "RMSE_m": 0.14202264461739825
+            },
+            "mean_wave_period": {
+              "MAE_s": 0.3480459153652191,
+              "RMSE_s": 0.48114762765544733
+            },
+            "wind_wave_direction": {
+              "circular_MAE_deg": 25.401453018188477
+            }
+          }
+        },
+        "checkpoint": "C:\\Users\\Nour1212\\Downloads\\deep-learning-course-project\\models\\person2\\waves_gru.pt"
+      }
+    }
+  }
+}

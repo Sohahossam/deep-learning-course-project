@@ -51,3 +51,20 @@ It creates cleaned Parquet files and reconstruction metrics under
 
 Source and processed CSV data are stored with Git LFS. Run
 `git lfs pull` after cloning to download the large CSV files.
+
+## Person 2 forecasting models
+
+Train LSTM and GRU models for 1-, 3-, and 6-hour low-visibility/visibility
+forecasting, plus 3- and 6-hour wave forecasts:
+
+```powershell
+python src\train_forecasters.py
+```
+
+Metrics are written to `results\person2_forecasts.json`. Scalers are fitted on
+training data only, and sequence windows do not cross split boundaries or
+missing timestamps. Trained model checkpoints are saved under
+`models\person2`.
+
+See `docs\person2_forecasting_results.md` for the first test-set results and
+limitations.
