@@ -1,7 +1,7 @@
 data/raw/*
 !data/raw/.gitkeep
-data/processed/*.csv
-data/processed/**/*.csv
+!data/raw/*.csv
+!data/raw/**/*.csv
 data/processed/**/*.parquet
 __pycache__/
 *.py[cod]

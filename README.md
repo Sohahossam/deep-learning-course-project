@@ -48,3 +48,6 @@ python src\prepare_ais.py
 
 It creates cleaned Parquet files and reconstruction metrics under
 `data\processed\ais`.
+
+Source and processed CSV data are stored with Git LFS. Run
+`git lfs pull` after cloning to download the large CSV files.
