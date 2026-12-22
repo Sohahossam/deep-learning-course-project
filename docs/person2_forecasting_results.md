@@ -17,8 +17,8 @@ Run the training script with:
 python src\train_forecasters.py
 ```
 
-Metrics are saved in `results/person2_forecasts.json`. Checkpoints are written
-under `models/person2/` and are excluded from Git by `.gitignore`.
+Metrics are saved in `results/person2_forecasts.json`. Checkpoints are stored
+under `models/person2/`.
 
 ## Held-out test results
 

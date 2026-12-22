@@ -6,5 +6,3 @@ data/processed/**/*.parquet
 __pycache__/
 *.py[cod]
 .venv/
-models/
-*.pt
